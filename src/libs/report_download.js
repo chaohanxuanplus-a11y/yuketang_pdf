@@ -2,7 +2,7 @@ import $ from 'jquery';
 import conf_panel from './conf_panel.js';
 import { reportContext, collectReport, coursewareSignature, coursewareContent } from './page_adapter.js';
 import { refreshProcessStatus, refreshHeaderMessage } from './public.js';
-import { ans_config } from './common.js';
+import { ans_config, order_config } from './common.js';
 import image_process from './image_process.js';
 import pdf_process from './pdf_process.js';
 import downloadIcon from 'bootstrap-icons/icons/file-earmark-pdf.svg';
@@ -52,7 +52,14 @@ export default function startReportDownload(){
                 var row = document.createElement('div');
                 row.className = 'pizyds-courseware-item';
                 var label = document.createElement('span');
-                label.textContent = `${group.title}（${group.pageCount} 页）`;
+                var hints = [`${group.pageCount} 页`];
+                if (group.sortedByPage && (group.reordered || group.dedupCount > 0)) {
+                    if (group.reordered) hints.push('已按原页码重排');
+                    if (group.dedupCount > 0) hints.push(`去重 ${group.dedupCount} 页`);
+                } else if (group.dedupCount > 0) {
+                    hints.push(`去重 ${group.dedupCount} 页`);
+                }
+                label.textContent = `${group.title}（${hints.join('，')}）`;
                 var button = document.createElement('button');
                 button.type = 'button';
                 button.dataset.download = index;
@@ -109,15 +116,24 @@ export default function startReportDownload(){
             root.querySelectorAll('button').forEach(button => { button.disabled = true; });
             cancelButton.disabled = false;
             batchStatus.textContent = '';
-            var settings = { answerConfig: { ...ans_config, enabled: ans_config.enabled, fontSize: ans_config.fontSize }, checkActive };
+            var settings = {
+                answerConfig: { ...ans_config, enabled: ans_config.enabled, fontSize: ans_config.fontSize },
+                sortByPageNumber: order_config.enabled,
+                checkActive
+            };
             var failed = false;
             var completed = 0, selectedCount = 0, activeGroup;
             try {
                 checkActive();
                 current.filename = reportContext().filename;
                 refreshHeaderMessage(false);
-                var result = await collectReport(current, { withCoursewares: true,
-                    withAnswers: selection !== null && settings.answerConfig.enabled, signal: controller.signal, progress });
+                var result = await collectReport(current, {
+                    withCoursewares: true,
+                    withAnswers: selection !== null && settings.answerConfig.enabled,
+                    sortByPageNumber: settings.sortByPageNumber,
+                    signal: controller.signal,
+                    progress
+                });
                 checkActive();
                 overlay.remove();
                 if (selection === null){ catalog = result; showChooser(); return; }

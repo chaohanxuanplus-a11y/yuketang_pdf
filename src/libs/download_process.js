@@ -5,7 +5,7 @@ import get_html_slides from './get_html_slides.js';
 import html2canvas_hd from './html2canvas_hd.js';
 import get_answers from './get_answers.js';
 import { refreshProcessStatus, refreshHeaderMessage, sleep } from './public.js';
-import { ans_config } from './common.js';
+import { ans_config, order_config } from './common.js';
 
 var active_downloads = new WeakSet();
 
@@ -26,7 +26,8 @@ export default function (el_dialog, url_type = 1){
         type: 1,
         fun: async () => {
             if (active_downloads.has(el_dialog)) return;
-            var url_slides = get_url_slides(el_dialog);
+            var sortByPageNumber = order_config.enabled;
+            var url_slides = get_url_slides(el_dialog, { sortByPageNumber });
             if (url_slides.length > 0){
                 active_downloads.add(el_dialog);
                 var identity = location.href;

@@ -1,6 +1,7 @@
 import { url_match } from "./libs/common.js";
 import button_download from "./libs/button_download.js"
 import startReportDownload from './libs/report_download.js';
+import startFallbackExporter from './libs/fallback_exporter.js';
 
 var realTimeSearchError = {
     count: () => {
@@ -8,8 +9,7 @@ var realTimeSearchError = {
         if (realTimeSearchError.num > realTimeSearchError.maxNum){
             clearInterval(realTimeSearchError.interval);
             realTimeSearchError.num = 0;
-            console.log("雨课堂课件PDF下载工具：按钮注入超时，请重新刷新网页，或提交反馈");
-            alert("雨课堂课件PDF下载工具：按钮注入超时，请重新刷新网页，或提交反馈");
+            console.warn("雨课堂课件PDF下载工具：按钮注入超时，请重新刷新网页，或提交反馈");
         }
     },
     num: 0,
@@ -20,6 +20,7 @@ var realTimeSearchError = {
 if (!checkFlagMeta()){
     addFlagMeta();
     startReportDownload();
+    startFallbackExporter();
     console.log("雨课堂课件PDF下载工具：已载入");
     //实时查找PPT窗口
     realTimeSearchError.interval = setInterval(()=>{
@@ -31,7 +32,7 @@ if (!checkFlagMeta()){
 function addFlagMeta(){
     var flagMeta = document.createElement('meta');
     flagMeta.name = 'pizyds_rain';
-    flagMeta.content = 'https://www.pizyds.com/rain-classroom-pdf-direct-download';
+    flagMeta.content = 'https://github.com/chaohanxuanplus-a11y/yuketang_pdf';
     document.head.appendChild(flagMeta);
 }
 

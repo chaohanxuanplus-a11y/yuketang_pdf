@@ -1,6 +1,6 @@
 {
   "name": "rain-classroom-pdf-direct-download",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "在雨课堂页面自动生成PDF版本课件提供下载",
   "private": true,
   "scripts": {
@@ -13,18 +13,19 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Nanboom233/yuketang_pdf.git"
+    "url": "git+https://github.com/chaohanxuanplus-a11y/yuketang_pdf.git"
   },
   "keywords": [],
   "author": "Pillars Zhang <z@pizyds.com> (https://www.pizyds.com/)",
   "contributors": [
-    "MinamiPumpkin <pumpkin@nanboom.top>"
+    "MinamiPumpkin <pumpkin@nanboom.top>",
+    "chaohanxuanplus-a11y"
   ],
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/Nanboom233/yuketang_pdf/issues"
+    "url": "https://github.com/chaohanxuanplus-a11y/yuketang_pdf/issues"
   },
-  "homepage": "https://github.com/Nanboom233/yuketang_pdf#readme",
+  "homepage": "https://github.com/chaohanxuanplus-a11y/yuketang_pdf#readme",
   "devDependencies": {
     "autoprefixer": "^10.2.6",
     "axios": "^0.27.2",

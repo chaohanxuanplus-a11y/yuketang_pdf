@@ -1,19 +1,21 @@
 // ==UserScript==
-// @name   雨课堂课件PDF下载工具
-// @namespace    https://github.com/Nanboom233/yuketang_pdf
-// @version      1.4.0
-// @description  在雨课堂页面自动生成PDF版本课件提供下载
-// @author       PillarsZhang, Nanboom233
-// @homepage     https://github.com/Nanboom233/yuketang_pdf#readme
-// @supportURL   https://github.com/Nanboom233/yuketang_pdf/issues
+// @name         雨课堂课件PDF下载工具 (增强版)
+// @namespace    https://github.com/chaohanxuanplus-a11y/yuketang_pdf
+// @version      1.5.0
+// @description  在雨课堂页面自动生成PDF版本课件提供下载（支持按课件原页码重排去重、cdnjs稳定依赖源与通用课件悬浮导出）
+// @author       PillarsZhang, Nanboom233, chaohanxuanplus-a11y
+// @homepage     https://github.com/chaohanxuanplus-a11y/yuketang_pdf#readme
+// @supportURL   https://github.com/chaohanxuanplus-a11y/yuketang_pdf/issues
 // @license      MIT
 // @match        https://*.yuketang.cn/*
 // @icon         https://www.yuketang.cn/static/images/favicon.ico
 // @require      https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js#sha256=e6551fcdc32f09d6853b2c5126d18d01d9447e0da618a41a11ebeee0f6c20d54
-// @require      https://lib.baomitu.com/html2canvas/0.5.0-beta4/html2canvas.min.js#sha256=c3aff5074bb0929477b97d18530de4db3cc79eaeb10cd7556472c8773f3157a2
-// @require      https://lib.baomitu.com/jquery/3.6.0/jquery.min.js#sha256=ff1523fb7389539c84c65aba19260648793bb4f5e29329d2ee8804bc37a3fe6e
+// @require      https://cdnjs.cloudflare.com/ajax/libs/html2canvas/0.5.0-beta4/html2canvas.min.js#sha256=c3aff5074bb0929477b97d18530de4db3cc79eaeb10cd7556472c8773f3157a2
+// @require      https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js#sha256=ff1523fb7389539c84c65aba19260648793bb4f5e29329d2ee8804bc37a3fe6e
 // @grant        GM_getValue
 // @grant        GM_setValue
+// @grant        GM_xmlhttpRequest
+// @connect      *
 // ==/UserScript==
 
 /* eslint-disable */
@@ -23,12 +25,12 @@
 // @[ 下面的代码由 webpack 生成 ]
 // @[ You can find all source codes in GitHub repo ]
 // @[ 你可以在 GitHub 仓库中找到所有源代码 ]
-// @[ https://github.com/Nanboom233/yuketang_pdf ]
+// @[ https://github.com/chaohanxuanplus-a11y/yuketang_pdf ]
 
 /******/ (() => { // webpackBootstrap
 /******/ 	var __webpack_modules__ = ({
 
-/***/ 604
+/***/ 82
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
@@ -77,7 +79,7 @@ __webpack_require__.d(__webpack_exports__, {
   write: () => (/* reexport */ write)
 });
 
-;// ./node_modules/@popperjs/core/lib/enums.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/@popperjs/core/lib/enums.js
 var enums_top = 'top';
 var bottom = 'bottom';
 var right = 'right';
@@ -109,11 +111,11 @@ var beforeWrite = 'beforeWrite';
 var write = 'write';
 var afterWrite = 'afterWrite';
 var modifierPhases = [beforeRead, read, afterRead, beforeMain, main, afterMain, beforeWrite, write, afterWrite];
-;// ./node_modules/@popperjs/core/lib/dom-utils/getNodeName.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/@popperjs/core/lib/dom-utils/getNodeName.js
 function getNodeName(element) {
   return element ? (element.nodeName || '').toLowerCase() : null;
 }
-;// ./node_modules/@popperjs/core/lib/dom-utils/getWindow.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/@popperjs/core/lib/dom-utils/getWindow.js
 function getWindow(node) {
   if (node == null) {
     return window;
@@ -126,7 +128,7 @@ function getWindow(node) {
 
   return node;
 }
-;// ./node_modules/@popperjs/core/lib/dom-utils/instanceOf.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/@popperjs/core/lib/dom-utils/instanceOf.js
 
 
 function isElement(node) {
@@ -150,7 +152,7 @@ function isShadowRoot(node) {
 }
 
 
-;// ./node_modules/@popperjs/core/lib/modifiers/applyStyles.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/@popperjs/core/lib/modifiers/applyStyles.js
 
  // This modifier takes the styles prepared by the `computeStyles` modifier
 // and applies them to the HTMLElements such as popper and arrow
@@ -235,12 +237,12 @@ function effect(_ref2) {
   effect: effect,
   requires: ['computeStyles']
 });
-;// ./node_modules/@popperjs/core/lib/utils/getBasePlacement.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/@popperjs/core/lib/utils/getBasePlacement.js
 
 function getBasePlacement(placement) {
   return placement.split('-')[0];
 }
-;// ./node_modules/@popperjs/core/lib/dom-utils/getBoundingClientRect.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/@popperjs/core/lib/dom-utils/getBoundingClientRect.js
 function getBoundingClientRect(element) {
   var rect = element.getBoundingClientRect();
   return {
@@ -254,7 +256,7 @@ function getBoundingClientRect(element) {
     y: rect.top
   };
 }
-;// ./node_modules/@popperjs/core/lib/dom-utils/getLayoutRect.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/@popperjs/core/lib/dom-utils/getLayoutRect.js
  // Returns the layout rect of an element relative to its offsetParent. Layout
 // means it doesn't take into account transforms.
 
@@ -280,7 +282,7 @@ function getLayoutRect(element) {
     height: height
   };
 }
-;// ./node_modules/@popperjs/core/lib/dom-utils/contains.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/@popperjs/core/lib/dom-utils/contains.js
 
 function contains(parent, child) {
   var rootNode = child.getRootNode && child.getRootNode(); // First, attempt with faster native method
@@ -304,24 +306,24 @@ function contains(parent, child) {
 
   return false;
 }
-;// ./node_modules/@popperjs/core/lib/dom-utils/getComputedStyle.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/@popperjs/core/lib/dom-utils/getComputedStyle.js
 
 function getComputedStyle(element) {
   return getWindow(element).getComputedStyle(element);
 }
-;// ./node_modules/@popperjs/core/lib/dom-utils/isTableElement.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/@popperjs/core/lib/dom-utils/isTableElement.js
 
 function isTableElement(element) {
   return ['table', 'td', 'th'].indexOf(getNodeName(element)) >= 0;
 }
-;// ./node_modules/@popperjs/core/lib/dom-utils/getDocumentElement.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/@popperjs/core/lib/dom-utils/getDocumentElement.js
 
 function getDocumentElement(element) {
   // $FlowFixMe[incompatible-return]: assume body is always available
   return ((isElement(element) ? element.ownerDocument : // $FlowFixMe[prop-missing]
   element.document) || window.document).documentElement;
 }
-;// ./node_modules/@popperjs/core/lib/dom-utils/getParentNode.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/@popperjs/core/lib/dom-utils/getParentNode.js
 
 
 
@@ -341,7 +343,7 @@ function getParentNode(element) {
 
   );
 }
-;// ./node_modules/@popperjs/core/lib/dom-utils/getOffsetParent.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/@popperjs/core/lib/dom-utils/getOffsetParent.js
 
 
 
@@ -406,20 +408,20 @@ function getOffsetParent(element) {
 
   return offsetParent || getContainingBlock(element) || window;
 }
-;// ./node_modules/@popperjs/core/lib/utils/getMainAxisFromPlacement.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/@popperjs/core/lib/utils/getMainAxisFromPlacement.js
 function getMainAxisFromPlacement(placement) {
   return ['top', 'bottom'].indexOf(placement) >= 0 ? 'x' : 'y';
 }
-;// ./node_modules/@popperjs/core/lib/utils/math.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/@popperjs/core/lib/utils/math.js
 var math_max = Math.max;
 var math_min = Math.min;
 var round = Math.round;
-;// ./node_modules/@popperjs/core/lib/utils/within.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/@popperjs/core/lib/utils/within.js
 
 function within(min, value, max) {
   return math_max(min, math_min(value, max));
 }
-;// ./node_modules/@popperjs/core/lib/utils/getFreshSideObject.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/@popperjs/core/lib/utils/getFreshSideObject.js
 function getFreshSideObject() {
   return {
     top: 0,
@@ -428,19 +430,19 @@ function getFreshSideObject() {
     left: 0
   };
 }
-;// ./node_modules/@popperjs/core/lib/utils/mergePaddingObject.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/@popperjs/core/lib/utils/mergePaddingObject.js
 
 function mergePaddingObject(paddingObject) {
   return Object.assign({}, getFreshSideObject(), paddingObject);
 }
-;// ./node_modules/@popperjs/core/lib/utils/expandToHashMap.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/@popperjs/core/lib/utils/expandToHashMap.js
 function expandToHashMap(value, keys) {
   return keys.reduce(function (hashMap, key) {
     hashMap[key] = value;
     return hashMap;
   }, {});
 }
-;// ./node_modules/@popperjs/core/lib/modifiers/arrow.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/@popperjs/core/lib/modifiers/arrow.js
 
 
 
@@ -538,7 +540,7 @@ function arrow_effect(_ref2) {
   requires: ['popperOffsets'],
   requiresIfExists: ['preventOverflow']
 });
-;// ./node_modules/@popperjs/core/lib/modifiers/computeStyles.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/@popperjs/core/lib/modifiers/computeStyles.js
 
 
 
@@ -687,7 +689,7 @@ function computeStyles(_ref4) {
   fn: computeStyles,
   data: {}
 });
-;// ./node_modules/@popperjs/core/lib/modifiers/eventListeners.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/@popperjs/core/lib/modifiers/eventListeners.js
  // eslint-disable-next-line import/no-unused-modules
 
 var passive = {
@@ -737,7 +739,7 @@ function eventListeners_effect(_ref) {
   effect: eventListeners_effect,
   data: {}
 });
-;// ./node_modules/@popperjs/core/lib/utils/getOppositePlacement.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/@popperjs/core/lib/utils/getOppositePlacement.js
 var hash = {
   left: 'right',
   right: 'left',
@@ -749,7 +751,7 @@ function getOppositePlacement(placement) {
     return hash[matched];
   });
 }
-;// ./node_modules/@popperjs/core/lib/utils/getOppositeVariationPlacement.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/@popperjs/core/lib/utils/getOppositeVariationPlacement.js
 var getOppositeVariationPlacement_hash = {
   start: 'end',
   end: 'start'
@@ -759,7 +761,7 @@ function getOppositeVariationPlacement(placement) {
     return getOppositeVariationPlacement_hash[matched];
   });
 }
-;// ./node_modules/@popperjs/core/lib/dom-utils/getWindowScroll.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/@popperjs/core/lib/dom-utils/getWindowScroll.js
 
 function getWindowScroll(node) {
   var win = getWindow(node);
@@ -770,7 +772,7 @@ function getWindowScroll(node) {
     scrollTop: scrollTop
   };
 }
-;// ./node_modules/@popperjs/core/lib/dom-utils/getWindowScrollBarX.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/@popperjs/core/lib/dom-utils/getWindowScrollBarX.js
 
 
 
@@ -784,7 +786,7 @@ function getWindowScrollBarX(element) {
   // this (e.g. Edge 2019, IE11, Safari)
   return getBoundingClientRect(getDocumentElement(element)).left + getWindowScroll(element).scrollLeft;
 }
-;// ./node_modules/@popperjs/core/lib/dom-utils/getViewportRect.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/@popperjs/core/lib/dom-utils/getViewportRect.js
 
 
 
@@ -825,7 +827,7 @@ function getViewportRect(element) {
     y: y
   };
 }
-;// ./node_modules/@popperjs/core/lib/dom-utils/getDocumentRect.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/@popperjs/core/lib/dom-utils/getDocumentRect.js
 
 
 
@@ -855,7 +857,7 @@ function getDocumentRect(element) {
     y: y
   };
 }
-;// ./node_modules/@popperjs/core/lib/dom-utils/isScrollParent.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/@popperjs/core/lib/dom-utils/isScrollParent.js
 
 function isScrollParent(element) {
   // Firefox wants us to check `-x` and `-y` variations as well
@@ -866,7 +868,7 @@ function isScrollParent(element) {
 
   return /auto|scroll|overlay|hidden/.test(overflow + overflowY + overflowX);
 }
-;// ./node_modules/@popperjs/core/lib/dom-utils/getScrollParent.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/@popperjs/core/lib/dom-utils/getScrollParent.js
 
 
 
@@ -883,7 +885,7 @@ function getScrollParent(node) {
 
   return getScrollParent(getParentNode(node));
 }
-;// ./node_modules/@popperjs/core/lib/dom-utils/listScrollParents.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/@popperjs/core/lib/dom-utils/listScrollParents.js
 
 
 
@@ -910,7 +912,7 @@ function listScrollParents(element, list) {
   return isBody ? updatedList : // $FlowFixMe[incompatible-call]: isBody tells us target will be an HTMLElement here
   updatedList.concat(listScrollParents(getParentNode(target)));
 }
-;// ./node_modules/@popperjs/core/lib/utils/rectToClientRect.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/@popperjs/core/lib/utils/rectToClientRect.js
 function rectToClientRect(rect) {
   return Object.assign({}, rect, {
     left: rect.x,
@@ -919,7 +921,7 @@ function rectToClientRect(rect) {
     bottom: rect.y + rect.height
   });
 }
-;// ./node_modules/@popperjs/core/lib/dom-utils/getClippingRect.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/@popperjs/core/lib/dom-utils/getClippingRect.js
 
 
 
@@ -990,11 +992,11 @@ function getClippingRect(element, boundary, rootBoundary) {
   clippingRect.y = clippingRect.top;
   return clippingRect;
 }
-;// ./node_modules/@popperjs/core/lib/utils/getVariation.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/@popperjs/core/lib/utils/getVariation.js
 function getVariation(placement) {
   return placement.split('-')[1];
 }
-;// ./node_modules/@popperjs/core/lib/utils/computeOffsets.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/@popperjs/core/lib/utils/computeOffsets.js
 
 
 
@@ -1065,7 +1067,7 @@ function computeOffsets(_ref) {
 
   return offsets;
 }
-;// ./node_modules/@popperjs/core/lib/utils/detectOverflow.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/@popperjs/core/lib/utils/detectOverflow.js
 
 
 
@@ -1130,7 +1132,7 @@ function detectOverflow(state, options) {
 
   return overflowOffsets;
 }
-;// ./node_modules/@popperjs/core/lib/utils/computeAutoPlacement.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/@popperjs/core/lib/utils/computeAutoPlacement.js
 
 
 
@@ -1177,7 +1179,7 @@ function computeAutoPlacement(state, options) {
     return overflows[a] - overflows[b];
   });
 }
-;// ./node_modules/@popperjs/core/lib/modifiers/flip.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/@popperjs/core/lib/modifiers/flip.js
 
 
 
@@ -1325,7 +1327,7 @@ function flip(_ref) {
     _skip: false
   }
 });
-;// ./node_modules/@popperjs/core/lib/modifiers/hide.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/@popperjs/core/lib/modifiers/hide.js
 
 
 
@@ -1387,7 +1389,7 @@ function hide(_ref) {
   requiresIfExists: ['preventOverflow'],
   fn: hide
 });
-;// ./node_modules/@popperjs/core/lib/modifiers/offset.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/@popperjs/core/lib/modifiers/offset.js
 
 
 function distanceAndSkiddingToXY(placement, rects, offset) {
@@ -1441,7 +1443,7 @@ function offset(_ref2) {
   requires: ['popperOffsets'],
   fn: offset
 });
-;// ./node_modules/@popperjs/core/lib/modifiers/popperOffsets.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/@popperjs/core/lib/modifiers/popperOffsets.js
 
 
 function popperOffsets(_ref) {
@@ -1467,11 +1469,11 @@ function popperOffsets(_ref) {
   fn: popperOffsets,
   data: {}
 });
-;// ./node_modules/@popperjs/core/lib/utils/getAltAxis.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/@popperjs/core/lib/utils/getAltAxis.js
 function getAltAxis(axis) {
   return axis === 'x' ? 'y' : 'x';
 }
-;// ./node_modules/@popperjs/core/lib/modifiers/preventOverflow.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/@popperjs/core/lib/modifiers/preventOverflow.js
 
 
 
@@ -1595,7 +1597,7 @@ function preventOverflow(_ref) {
   fn: preventOverflow,
   requiresIfExists: ['offset']
 });
-;// ./node_modules/@popperjs/core/lib/modifiers/index.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/@popperjs/core/lib/modifiers/index.js
 
 
 
@@ -1605,14 +1607,14 @@ function preventOverflow(_ref) {
 
 
 
-;// ./node_modules/@popperjs/core/lib/dom-utils/getHTMLElementScroll.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/@popperjs/core/lib/dom-utils/getHTMLElementScroll.js
 function getHTMLElementScroll(element) {
   return {
     scrollLeft: element.scrollLeft,
     scrollTop: element.scrollTop
   };
 }
-;// ./node_modules/@popperjs/core/lib/dom-utils/getNodeScroll.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/@popperjs/core/lib/dom-utils/getNodeScroll.js
 
 
 
@@ -1624,7 +1626,7 @@ function getNodeScroll(node) {
     return getHTMLElementScroll(node);
   }
 }
-;// ./node_modules/@popperjs/core/lib/dom-utils/getCompositeRect.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/@popperjs/core/lib/dom-utils/getCompositeRect.js
 
 
 
@@ -1673,7 +1675,7 @@ function getCompositeRect(elementOrVirtualElement, offsetParent, isFixed) {
     height: rect.height
   };
 }
-;// ./node_modules/@popperjs/core/lib/utils/orderModifiers.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/@popperjs/core/lib/utils/orderModifiers.js
  // source: https://stackoverflow.com/questions/49875255
 
 function order(modifiers) {
@@ -1718,7 +1720,7 @@ function orderModifiers(modifiers) {
     }));
   }, []);
 }
-;// ./node_modules/@popperjs/core/lib/utils/debounce.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/@popperjs/core/lib/utils/debounce.js
 function debounce(fn) {
   var pending;
   return function () {
@@ -1734,7 +1736,7 @@ function debounce(fn) {
     return pending;
   };
 }
-;// ./node_modules/@popperjs/core/lib/utils/mergeByName.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/@popperjs/core/lib/utils/mergeByName.js
 function mergeByName(modifiers) {
   var merged = modifiers.reduce(function (merged, current) {
     var existing = merged[current.name];
@@ -1749,7 +1751,7 @@ function mergeByName(modifiers) {
     return merged[key];
   });
 }
-;// ./node_modules/@popperjs/core/lib/createPopper.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/@popperjs/core/lib/createPopper.js
 
 
 
@@ -1970,7 +1972,7 @@ function popperGenerator(generatorOptions) {
 var createPopper = /*#__PURE__*/popperGenerator(); // eslint-disable-next-line import/no-unused-modules
 
 
-;// ./node_modules/@popperjs/core/lib/popper.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/@popperjs/core/lib/popper.js
 
 
 
@@ -1991,7 +1993,7 @@ var popper_createPopper = /*#__PURE__*/popperGenerator({
  // eslint-disable-next-line import/no-unused-modules
 
 
-;// ./node_modules/@popperjs/core/lib/popper-lite.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/@popperjs/core/lib/popper-lite.js
 
 
 
@@ -2003,7 +2005,7 @@ var popper_lite_createPopper = /*#__PURE__*/popperGenerator({
 }); // eslint-disable-next-line import/no-unused-modules
 
 
-;// ./node_modules/@popperjs/core/lib/index.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/@popperjs/core/lib/index.js
 
  // eslint-disable-next-line import/no-unused-modules
 
@@ -2015,7 +2017,7 @@ var popper_lite_createPopper = /*#__PURE__*/popperGenerator({
 
 /***/ },
 
-/***/ 11
+/***/ 313
 (module, __unused_webpack_exports, __webpack_require__) {
 
 /*!
@@ -2024,7 +2026,7 @@ var popper_lite_createPopper = /*#__PURE__*/popperGenerator({
   * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE)
   */
 (function (global, factory) {
-   true ? module.exports = factory(__webpack_require__(269), __webpack_require__(411), __webpack_require__(956)) :
+   true ? module.exports = factory(__webpack_require__(383), __webpack_require__(837), __webpack_require__(98)) :
   0;
 }(this, (function (Data, SelectorEngine, EventHandler) { 'use strict';
 
@@ -2199,7 +2201,7 @@ var popper_lite_createPopper = /*#__PURE__*/popperGenerator({
 
 /***/ },
 
-/***/ 269
+/***/ 383
 (module) {
 
 /*!
@@ -2274,7 +2276,7 @@ var popper_lite_createPopper = /*#__PURE__*/popperGenerator({
 
 /***/ },
 
-/***/ 956
+/***/ 98
 (module) {
 
 /*!
@@ -2596,7 +2598,7 @@ var popper_lite_createPopper = /*#__PURE__*/popperGenerator({
 
 /***/ },
 
-/***/ 333
+/***/ 215
 (module) {
 
 /*!
@@ -2691,7 +2693,7 @@ var popper_lite_createPopper = /*#__PURE__*/popperGenerator({
 
 /***/ },
 
-/***/ 411
+/***/ 837
 (module) {
 
 /*!
@@ -2783,7 +2785,7 @@ var popper_lite_createPopper = /*#__PURE__*/popperGenerator({
 
 /***/ },
 
-/***/ 91
+/***/ 593
 (module, __unused_webpack_exports, __webpack_require__) {
 
 /*!
@@ -2792,7 +2794,7 @@ var popper_lite_createPopper = /*#__PURE__*/popperGenerator({
   * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE)
   */
 (function (global, factory) {
-   true ? module.exports = factory(__webpack_require__(411), __webpack_require__(29)) :
+   true ? module.exports = factory(__webpack_require__(837), __webpack_require__(939)) :
   0;
 }(this, (function (SelectorEngine, Tooltip) { 'use strict';
 
@@ -3006,7 +3008,7 @@ var popper_lite_createPopper = /*#__PURE__*/popperGenerator({
 
 /***/ },
 
-/***/ 29
+/***/ 939
 (module, __unused_webpack_exports, __webpack_require__) {
 
 /*!
@@ -3015,7 +3017,7 @@ var popper_lite_createPopper = /*#__PURE__*/popperGenerator({
   * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE)
   */
 (function (global, factory) {
-   true ? module.exports = factory(__webpack_require__(604), __webpack_require__(411), __webpack_require__(269), __webpack_require__(956), __webpack_require__(333), __webpack_require__(11)) :
+   true ? module.exports = factory(__webpack_require__(82), __webpack_require__(837), __webpack_require__(383), __webpack_require__(98), __webpack_require__(215), __webpack_require__(313)) :
   0;
 }(this, (function (Popper, SelectorEngine, Data, EventHandler, Manipulator, BaseComponent) { 'use strict';
 
@@ -4000,15 +4002,15 @@ var popper_lite_createPopper = /*#__PURE__*/popperGenerator({
 
 /***/ },
 
-/***/ 220
+/***/ 800
 (module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
-/* harmony import */ var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(314);
-/* harmony import */ var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _pr_submission_yuketang_pdf_main_node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(896);
+/* harmony import */ var _pr_submission_yuketang_pdf_main_node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_pr_submission_yuketang_pdf_main_node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0__);
 // Imports
 
-var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
+var ___CSS_LOADER_EXPORT___ = _pr_submission_yuketang_pdf_main_node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
 // Module
 ___CSS_LOADER_EXPORT___.push([module.id, ".pizyds_rain .disabledField{pointer-events:none;opacity:.8}.pizyds_rain .copyright-notice{color:#dc3545;font-weight:700;margin-bottom:12px}.pizyds_rain .pizyds_rain_button_field_type_1{right:110px !important}.pizyds_rain .rotating{animation:rotation 2s infinite linear}@keyframes rotation{from{transform:rotate(0deg)}to{transform:rotate(359deg)}}.pizyds_rain .noselect{-webkit-touch-callout:none;-webkit-user-select:none;-moz-user-select:none;user-select:none}.pizyds_rain #pizyds_rain_answer_font_size_default{cursor:pointer}.pizyds_rain #pizyds_rain_answer_font_size_show{display:inline-block;width:20px}.pizyds_rain .no-text-decoration{text-decoration:none !important}.pizyds_rain .inherit-color{color:inherit !important}.pizyds_rain .footer-span{text-align:center;display:block;opacity:.5}.pizyds_rain .footer-span a{text-decoration:none !important;color:inherit !important}.pizyds_rain #pizyds_rain_footer_field{padding-top:10px}.pizyds_rain #pizyds_rain_header_message{color:red}.pizyds_rain :root{--bs-blue: #0d6efd;--bs-indigo: #6610f2;--bs-purple: #6f42c1;--bs-pink: #d63384;--bs-red: #dc3545;--bs-orange: #fd7e14;--bs-yellow: #ffc107;--bs-green: #198754;--bs-teal: #20c997;--bs-cyan: #0dcaf0;--bs-white: #fff;--bs-gray: #6c757d;--bs-gray-dark: #343a40;--bs-primary: #0d6efd;--bs-secondary: #6c757d;--bs-success: #198754;--bs-info: #0dcaf0;--bs-warning: #ffc107;--bs-danger: #dc3545;--bs-light: #f8f9fa;--bs-dark: #212529;--bs-font-sans-serif: system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", \"Liberation Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\";--bs-font-monospace: SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace;--bs-gradient: linear-gradient(180deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0))}.pizyds_rain *,.pizyds_rain *::before,.pizyds_rain *::after{box-sizing:border-box}@media(prefers-reduced-motion: no-preference){.pizyds_rain :root{scroll-behavior:smooth}}.pizyds_rain body{margin:0;font-family:var(--bs-font-sans-serif);font-size:1rem;font-weight:400;line-height:1.5;color:#212529;background-color:#fff;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:rgba(0,0,0,0)}.pizyds_rain hr{margin:1rem 0;color:inherit;background-color:currentColor;border:0;opacity:.25}.pizyds_rain hr:not([size]){height:1px}.pizyds_rain h6,.pizyds_rain .h6,.pizyds_rain h5,.pizyds_rain .h5,.pizyds_rain h4,.pizyds_rain .h4,.pizyds_rain h3,.pizyds_rain .h3,.pizyds_rain h2,.pizyds_rain .h2,.pizyds_rain h1,.pizyds_rain .h1{margin-top:0;margin-bottom:.5rem;font-weight:500;line-height:1.2}.pizyds_rain h1,.pizyds_rain .h1{font-size:calc(1.375rem + 1.5vw)}@media(min-width: 1200px){.pizyds_rain h1,.pizyds_rain .h1{font-size:2.5rem}}.pizyds_rain h2,.pizyds_rain .h2{font-size:calc(1.325rem + 0.9vw)}@media(min-width: 1200px){.pizyds_rain h2,.pizyds_rain .h2{font-size:2rem}}.pizyds_rain h3,.pizyds_rain .h3{font-size:calc(1.3rem + 0.6vw)}@media(min-width: 1200px){.pizyds_rain h3,.pizyds_rain .h3{font-size:1.75rem}}.pizyds_rain h4,.pizyds_rain .h4{font-size:calc(1.275rem + 0.3vw)}@media(min-width: 1200px){.pizyds_rain h4,.pizyds_rain .h4{font-size:1.5rem}}.pizyds_rain h5,.pizyds_rain .h5{font-size:1.25rem}.pizyds_rain h6,.pizyds_rain .h6{font-size:1rem}.pizyds_rain p{margin-top:0;margin-bottom:1rem}.pizyds_rain abbr[title],.pizyds_rain abbr[data-bs-original-title]{-webkit-text-decoration:underline dotted;text-decoration:underline dotted;cursor:help;-webkit-text-decoration-skip-ink:none;text-decoration-skip-ink:none}.pizyds_rain address{margin-bottom:1rem;font-style:normal;line-height:inherit}.pizyds_rain ol,.pizyds_rain ul{padding-left:2rem}.pizyds_rain ol,.pizyds_rain ul,.pizyds_rain dl{margin-top:0;margin-bottom:1rem}.pizyds_rain ol ol,.pizyds_rain ul ul,.pizyds_rain ol ul,.pizyds_rain ul ol{margin-bottom:0}.pizyds_rain dt{font-weight:700}.pizyds_rain dd{margin-bottom:.5rem;margin-left:0}.pizyds_rain blockquote{margin:0 0 1rem}.pizyds_rain b,.pizyds_rain strong{font-weight:bolder}.pizyds_rain small,.pizyds_rain .small{font-size:0.875em}.pizyds_rain mark,.pizyds_rain .mark{padding:.2em;background-color:#fcf8e3}.pizyds_rain sub,.pizyds_rain sup{position:relative;font-size:0.75em;line-height:0;vertical-align:baseline}.pizyds_rain sub{bottom:-0.25em}.pizyds_rain sup{top:-0.5em}.pizyds_rain a{color:#0d6efd;text-decoration:underline}.pizyds_rain a:hover{color:#0a58ca}.pizyds_rain a:not([href]):not([class]),.pizyds_rain a:not([href]):not([class]):hover{color:inherit;text-decoration:none}.pizyds_rain pre,.pizyds_rain code,.pizyds_rain kbd,.pizyds_rain samp{font-family:var(--bs-font-monospace);font-size:1em;direction:ltr /* rtl:ignore */;unicode-bidi:bidi-override}.pizyds_rain pre{display:block;margin-top:0;margin-bottom:1rem;overflow:auto;font-size:0.875em}.pizyds_rain pre code{font-size:inherit;color:inherit;word-break:normal}.pizyds_rain code{font-size:0.875em;color:#d63384;word-wrap:break-word}a>.pizyds_rain code{color:inherit}.pizyds_rain kbd{padding:.2rem .4rem;font-size:0.875em;color:#fff;background-color:#212529;border-radius:.2rem}.pizyds_rain kbd kbd{padding:0;font-size:1em;font-weight:700}.pizyds_rain figure{margin:0 0 1rem}.pizyds_rain img,.pizyds_rain svg{vertical-align:middle}.pizyds_rain table{caption-side:bottom;border-collapse:collapse}.pizyds_rain caption{padding-top:.5rem;padding-bottom:.5rem;color:#6c757d;text-align:left}.pizyds_rain th{text-align:inherit;text-align:-webkit-match-parent}.pizyds_rain thead,.pizyds_rain tbody,.pizyds_rain tfoot,.pizyds_rain tr,.pizyds_rain td,.pizyds_rain th{border-color:inherit;border-style:solid;border-width:0}.pizyds_rain label{display:inline-block}.pizyds_rain button{border-radius:0}.pizyds_rain button:focus:not(:focus-visible){outline:0}.pizyds_rain input,.pizyds_rain button,.pizyds_rain select,.pizyds_rain optgroup,.pizyds_rain textarea{margin:0;font-family:inherit;font-size:inherit;line-height:inherit}.pizyds_rain button,.pizyds_rain select{text-transform:none}.pizyds_rain [role=button]{cursor:pointer}.pizyds_rain select{word-wrap:normal}.pizyds_rain select:disabled{opacity:1}.pizyds_rain [list]::-webkit-calendar-picker-indicator{display:none}.pizyds_rain button,.pizyds_rain [type=button],.pizyds_rain [type=reset],.pizyds_rain [type=submit]{-webkit-appearance:button}.pizyds_rain button:not(:disabled),.pizyds_rain [type=button]:not(:disabled),.pizyds_rain [type=reset]:not(:disabled),.pizyds_rain [type=submit]:not(:disabled){cursor:pointer}.pizyds_rain ::-moz-focus-inner{padding:0;border-style:none}.pizyds_rain textarea{resize:vertical}.pizyds_rain fieldset{min-width:0;padding:0;margin:0;border:0}.pizyds_rain legend{float:left;width:100%;padding:0;margin-bottom:.5rem;font-size:calc(1.275rem + 0.3vw);line-height:inherit}@media(min-width: 1200px){.pizyds_rain legend{font-size:1.5rem}}.pizyds_rain legend+*{clear:left}.pizyds_rain ::-webkit-datetime-edit-fields-wrapper,.pizyds_rain ::-webkit-datetime-edit-text,.pizyds_rain ::-webkit-datetime-edit-minute,.pizyds_rain ::-webkit-datetime-edit-hour-field,.pizyds_rain ::-webkit-datetime-edit-day-field,.pizyds_rain ::-webkit-datetime-edit-month-field,.pizyds_rain ::-webkit-datetime-edit-year-field{padding:0}.pizyds_rain ::-webkit-inner-spin-button{height:auto}.pizyds_rain [type=search]{outline-offset:-2px;-webkit-appearance:textfield}.pizyds_rain ::-webkit-search-decoration{-webkit-appearance:none}.pizyds_rain ::-webkit-color-swatch-wrapper{padding:0}.pizyds_rain ::file-selector-button{font:inherit}.pizyds_rain ::-webkit-file-upload-button{font:inherit;-webkit-appearance:button}.pizyds_rain output{display:inline-block}.pizyds_rain iframe{border:0}.pizyds_rain summary{display:list-item;cursor:pointer}.pizyds_rain progress{vertical-align:baseline}.pizyds_rain [hidden]{display:none !important}.pizyds_rain .lead{font-size:1.25rem;font-weight:300}.pizyds_rain .display-1{font-size:calc(1.625rem + 4.5vw);font-weight:300;line-height:1.2}@media(min-width: 1200px){.pizyds_rain .display-1{font-size:5rem}}.pizyds_rain .display-2{font-size:calc(1.575rem + 3.9vw);font-weight:300;line-height:1.2}@media(min-width: 1200px){.pizyds_rain .display-2{font-size:4.5rem}}.pizyds_rain .display-3{font-size:calc(1.525rem + 3.3vw);font-weight:300;line-height:1.2}@media(min-width: 1200px){.pizyds_rain .display-3{font-size:4rem}}.pizyds_rain .display-4{font-size:calc(1.475rem + 2.7vw);font-weight:300;line-height:1.2}@media(min-width: 1200px){.pizyds_rain .display-4{font-size:3.5rem}}.pizyds_rain .display-5{font-size:calc(1.425rem + 2.1vw);font-weight:300;line-height:1.2}@media(min-width: 1200px){.pizyds_rain .display-5{font-size:3rem}}.pizyds_rain .display-6{font-size:calc(1.375rem + 1.5vw);font-weight:300;line-height:1.2}@media(min-width: 1200px){.pizyds_rain .display-6{font-size:2.5rem}}.pizyds_rain .list-unstyled{padding-left:0;list-style:none}.pizyds_rain .list-inline{padding-left:0;list-style:none}.pizyds_rain .list-inline-item{display:inline-block}.pizyds_rain .list-inline-item:not(:last-child){margin-right:.5rem}.pizyds_rain .initialism{font-size:0.875em;text-transform:uppercase}.pizyds_rain .blockquote{margin-bottom:1rem;font-size:1.25rem}.pizyds_rain .blockquote>:last-child{margin-bottom:0}.pizyds_rain .blockquote-footer{margin-top:-1rem;margin-bottom:1rem;font-size:0.875em;color:#6c757d}.pizyds_rain .blockquote-footer::before{content:\"— \"}.pizyds_rain .popover{position:absolute;top:0;left:0 /* rtl:ignore */;z-index:1070;display:block;max-width:276px;font-family:var(--bs-font-sans-serif);font-style:normal;font-weight:400;line-height:1.5;text-align:left;text-align:start;text-decoration:none;text-shadow:none;text-transform:none;letter-spacing:normal;word-break:normal;word-spacing:normal;white-space:normal;line-break:auto;font-size:0.875rem;word-wrap:break-word;background-color:#fff;background-clip:padding-box;border:1px solid rgba(0,0,0,.2);border-radius:.3rem}.pizyds_rain .popover .popover-arrow{position:absolute;display:block;width:1rem;height:.5rem}.pizyds_rain .popover .popover-arrow::before,.pizyds_rain .popover .popover-arrow::after{position:absolute;display:block;content:\"\";border-color:transparent;border-style:solid}.pizyds_rain .bs-popover-top>.popover-arrow,.pizyds_rain .bs-popover-auto[data-popper-placement^=top]>.popover-arrow{bottom:calc(-0.5rem - 1px)}.pizyds_rain .bs-popover-top>.popover-arrow::before,.pizyds_rain .bs-popover-auto[data-popper-placement^=top]>.popover-arrow::before{bottom:0;border-width:.5rem .5rem 0;border-top-color:rgba(0,0,0,.25)}.pizyds_rain .bs-popover-top>.popover-arrow::after,.pizyds_rain .bs-popover-auto[data-popper-placement^=top]>.popover-arrow::after{bottom:1px;border-width:.5rem .5rem 0;border-top-color:#fff}.pizyds_rain .bs-popover-end>.popover-arrow,.pizyds_rain .bs-popover-auto[data-popper-placement^=right]>.popover-arrow{left:calc(-0.5rem - 1px);width:.5rem;height:1rem}.pizyds_rain .bs-popover-end>.popover-arrow::before,.pizyds_rain .bs-popover-auto[data-popper-placement^=right]>.popover-arrow::before{left:0;border-width:.5rem .5rem .5rem 0;border-right-color:rgba(0,0,0,.25)}.pizyds_rain .bs-popover-end>.popover-arrow::after,.pizyds_rain .bs-popover-auto[data-popper-placement^=right]>.popover-arrow::after{left:1px;border-width:.5rem .5rem .5rem 0;border-right-color:#fff}.pizyds_rain .bs-popover-bottom>.popover-arrow,.pizyds_rain .bs-popover-auto[data-popper-placement^=bottom]>.popover-arrow{top:calc(-0.5rem - 1px)}.pizyds_rain .bs-popover-bottom>.popover-arrow::before,.pizyds_rain .bs-popover-auto[data-popper-placement^=bottom]>.popover-arrow::before{top:0;border-width:0 .5rem .5rem .5rem;border-bottom-color:rgba(0,0,0,.25)}.pizyds_rain .bs-popover-bottom>.popover-arrow::after,.pizyds_rain .bs-popover-auto[data-popper-placement^=bottom]>.popover-arrow::after{top:1px;border-width:0 .5rem .5rem .5rem;border-bottom-color:#fff}.pizyds_rain .bs-popover-bottom .popover-header::before,.pizyds_rain .bs-popover-auto[data-popper-placement^=bottom] .popover-header::before{position:absolute;top:0;left:50%;display:block;width:1rem;margin-left:-0.5rem;content:\"\";border-bottom:1px solid #f0f0f0}.pizyds_rain .bs-popover-start>.popover-arrow,.pizyds_rain .bs-popover-auto[data-popper-placement^=left]>.popover-arrow{right:calc(-0.5rem - 1px);width:.5rem;height:1rem}.pizyds_rain .bs-popover-start>.popover-arrow::before,.pizyds_rain .bs-popover-auto[data-popper-placement^=left]>.popover-arrow::before{right:0;border-width:.5rem 0 .5rem .5rem;border-left-color:rgba(0,0,0,.25)}.pizyds_rain .bs-popover-start>.popover-arrow::after,.pizyds_rain .bs-popover-auto[data-popper-placement^=left]>.popover-arrow::after{right:1px;border-width:.5rem 0 .5rem .5rem;border-left-color:#fff}.pizyds_rain .popover-header{padding:.5rem 1rem;margin-bottom:0;font-size:1rem;background-color:#f0f0f0;border-bottom:1px solid rgba(0,0,0,.2);border-top-left-radius:calc(0.3rem - 1px);border-top-right-radius:calc(0.3rem - 1px)}.pizyds_rain .popover-header:empty{display:none}.pizyds_rain .popover-body{padding:1rem 1rem;color:#212529}.pizyds_rain .form-label{margin-bottom:.5rem}.pizyds_rain .col-form-label{padding-top:calc(0.375rem + 1px);padding-bottom:calc(0.375rem + 1px);margin-bottom:0;font-size:inherit;line-height:1.5}.pizyds_rain .col-form-label-lg{padding-top:calc(0.5rem + 1px);padding-bottom:calc(0.5rem + 1px);font-size:1.25rem}.pizyds_rain .col-form-label-sm{padding-top:calc(0.25rem + 1px);padding-bottom:calc(0.25rem + 1px);font-size:0.875rem}.pizyds_rain .form-text{margin-top:.25rem;font-size:0.875em;color:#6c757d}.pizyds_rain .form-control{display:block;width:100%;padding:.375rem .75rem;font-size:1rem;font-weight:400;line-height:1.5;color:#212529;background-color:#fff;background-clip:padding-box;border:1px solid #ced4da;-webkit-appearance:none;-moz-appearance:none;appearance:none;border-radius:.25rem;transition:border-color .15s ease-in-out,box-shadow .15s ease-in-out}@media(prefers-reduced-motion: reduce){.pizyds_rain .form-control{transition:none}}.pizyds_rain .form-control[type=file]{overflow:hidden}.pizyds_rain .form-control[type=file]:not(:disabled):not([readonly]){cursor:pointer}.pizyds_rain .form-control:focus{color:#212529;background-color:#fff;border-color:#86b7fe;outline:0;box-shadow:0 0 0 .25rem rgba(13,110,253,.25)}.pizyds_rain .form-control::-webkit-date-and-time-value{height:1.5em}.pizyds_rain .form-control::-moz-placeholder{color:#6c757d;opacity:1}.pizyds_rain .form-control::placeholder{color:#6c757d;opacity:1}.pizyds_rain .form-control:disabled,.pizyds_rain .form-control[readonly]{background-color:#e9ecef;opacity:1}.pizyds_rain .form-control::file-selector-button{padding:.375rem .75rem;margin:-0.375rem -0.75rem;margin-inline-end:.75rem;color:#212529;background-color:#e9ecef;pointer-events:none;border-color:inherit;border-style:solid;border-width:0;border-inline-end-width:1px;border-radius:0;transition:color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out,box-shadow .15s ease-in-out}@media(prefers-reduced-motion: reduce){.pizyds_rain .form-control::file-selector-button{transition:none}}.pizyds_rain .form-control:hover:not(:disabled):not([readonly])::file-selector-button{background-color:#dde0e3}.pizyds_rain .form-control::-webkit-file-upload-button{padding:.375rem .75rem;margin:-0.375rem -0.75rem;margin-inline-end:.75rem;color:#212529;background-color:#e9ecef;pointer-events:none;border-color:inherit;border-style:solid;border-width:0;border-inline-end-width:1px;border-radius:0;-webkit-transition:color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out,box-shadow .15s ease-in-out;transition:color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out,box-shadow .15s ease-in-out}@media(prefers-reduced-motion: reduce){.pizyds_rain .form-control::-webkit-file-upload-button{-webkit-transition:none;transition:none}}.pizyds_rain .form-control:hover:not(:disabled):not([readonly])::-webkit-file-upload-button{background-color:#dde0e3}.pizyds_rain .form-control-plaintext{display:block;width:100%;padding:.375rem 0;margin-bottom:0;line-height:1.5;color:#212529;background-color:transparent;border:solid transparent;border-width:1px 0}.pizyds_rain .form-control-plaintext.form-control-sm,.pizyds_rain .form-control-plaintext.form-control-lg{padding-right:0;padding-left:0}.pizyds_rain .form-control-sm{min-height:calc(1.5em + (0.5rem + 2px));padding:.25rem .5rem;font-size:0.875rem;border-radius:.2rem}.pizyds_rain .form-control-sm::file-selector-button{padding:.25rem .5rem;margin:-0.25rem -0.5rem;margin-inline-end:.5rem}.pizyds_rain .form-control-sm::-webkit-file-upload-button{padding:.25rem .5rem;margin:-0.25rem -0.5rem;margin-inline-end:.5rem}.pizyds_rain .form-control-lg{min-height:calc(1.5em + (1rem + 2px));padding:.5rem 1rem;font-size:1.25rem;border-radius:.3rem}.pizyds_rain .form-control-lg::file-selector-button{padding:.5rem 1rem;margin:-0.5rem -1rem;margin-inline-end:1rem}.pizyds_rain .form-control-lg::-webkit-file-upload-button{padding:.5rem 1rem;margin:-0.5rem -1rem;margin-inline-end:1rem}.pizyds_rain textarea.form-control{min-height:calc(1.5em + (0.75rem + 2px))}.pizyds_rain textarea.form-control-sm{min-height:calc(1.5em + (0.5rem + 2px))}.pizyds_rain textarea.form-control-lg{min-height:calc(1.5em + (1rem + 2px))}.pizyds_rain .form-control-color{max-width:3rem;height:auto;padding:.375rem}.pizyds_rain .form-control-color:not(:disabled):not([readonly]){cursor:pointer}.pizyds_rain .form-control-color::-moz-color-swatch{height:1.5em;border-radius:.25rem}.pizyds_rain .form-control-color::-webkit-color-swatch{height:1.5em;border-radius:.25rem}.pizyds_rain .form-select{display:block;width:100%;padding:.375rem 2.25rem .375rem .75rem;-moz-padding-start:calc(0.75rem - 3px);font-size:1rem;font-weight:400;line-height:1.5;color:#212529;background-color:#fff;background-image:url(\"data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e\");background-repeat:no-repeat;background-position:right .75rem center;background-size:16px 12px;border:1px solid #ced4da;border-radius:.25rem;transition:border-color .15s ease-in-out,box-shadow .15s ease-in-out;-webkit-appearance:none;-moz-appearance:none;appearance:none}@media(prefers-reduced-motion: reduce){.pizyds_rain .form-select{transition:none}}.pizyds_rain .form-select:focus{border-color:#86b7fe;outline:0;box-shadow:0 0 0 .25rem rgba(13,110,253,.25)}.pizyds_rain .form-select[multiple],.pizyds_rain .form-select[size]:not([size=\"1\"]){padding-right:.75rem;background-image:none}.pizyds_rain .form-select:disabled{background-color:#e9ecef}.pizyds_rain .form-select:-moz-focusring{color:transparent;text-shadow:0 0 0 #212529}.pizyds_rain .form-select-sm{padding-top:.25rem;padding-bottom:.25rem;padding-left:.5rem;font-size:0.875rem}.pizyds_rain .form-select-lg{padding-top:.5rem;padding-bottom:.5rem;padding-left:1rem;font-size:1.25rem}.pizyds_rain .form-check{display:block;min-height:1.5rem;padding-left:1.5em;margin-bottom:.125rem}.pizyds_rain .form-check .form-check-input{float:left;margin-left:-1.5em}.pizyds_rain .form-check-input{width:1em;height:1em;margin-top:.25em;vertical-align:top;background-color:#fff;background-repeat:no-repeat;background-position:center;background-size:contain;border:1px solid rgba(0,0,0,.25);-webkit-appearance:none;-moz-appearance:none;appearance:none;-webkit-print-color-adjust:exact;color-adjust:exact}.pizyds_rain .form-check-input[type=checkbox]{border-radius:.25em}.pizyds_rain .form-check-input[type=radio]{border-radius:50%}.pizyds_rain .form-check-input:active{filter:brightness(90%)}.pizyds_rain .form-check-input:focus{border-color:#86b7fe;outline:0;box-shadow:0 0 0 .25rem rgba(13,110,253,.25)}.pizyds_rain .form-check-input:checked{background-color:#0d6efd;border-color:#0d6efd}.pizyds_rain .form-check-input:checked[type=checkbox]{background-image:url(\"data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='M6 10l3 3l6-6'/%3e%3c/svg%3e\")}.pizyds_rain .form-check-input:checked[type=radio]{background-image:url(\"data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='2' fill='%23fff'/%3e%3c/svg%3e\")}.pizyds_rain .form-check-input[type=checkbox]:indeterminate{background-color:#0d6efd;border-color:#0d6efd;background-image:url(\"data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='M6 10h8'/%3e%3c/svg%3e\")}.pizyds_rain .form-check-input:disabled{pointer-events:none;filter:none;opacity:.5}.pizyds_rain .form-check-input[disabled]~.form-check-label,.pizyds_rain .form-check-input:disabled~.form-check-label{opacity:.5}.pizyds_rain .form-switch{padding-left:2.5em}.pizyds_rain .form-switch .form-check-input{width:2em;margin-left:-2.5em;background-image:url(\"data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='rgba%280, 0, 0, 0.25%29'/%3e%3c/svg%3e\");background-position:left center;border-radius:2em;transition:background-position .15s ease-in-out}@media(prefers-reduced-motion: reduce){.pizyds_rain .form-switch .form-check-input{transition:none}}.pizyds_rain .form-switch .form-check-input:focus{background-image:url(\"data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%2386b7fe'/%3e%3c/svg%3e\")}.pizyds_rain .form-switch .form-check-input:checked{background-position:right center;background-image:url(\"data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23fff'/%3e%3c/svg%3e\")}.pizyds_rain .form-check-inline{display:inline-block;margin-right:1rem}.pizyds_rain .btn-check{position:absolute;clip:rect(0, 0, 0, 0);pointer-events:none}.pizyds_rain .btn-check[disabled]+.btn,.pizyds_rain .btn-check:disabled+.btn{pointer-events:none;filter:none;opacity:.65}.pizyds_rain .form-range{width:100%;height:1.5rem;padding:0;background-color:transparent;-webkit-appearance:none;-moz-appearance:none;appearance:none}.pizyds_rain .form-range:focus{outline:0}.pizyds_rain .form-range:focus::-webkit-slider-thumb{box-shadow:0 0 0 1px #fff,0 0 0 .25rem rgba(13,110,253,.25)}.pizyds_rain .form-range:focus::-moz-range-thumb{box-shadow:0 0 0 1px #fff,0 0 0 .25rem rgba(13,110,253,.25)}.pizyds_rain .form-range::-moz-focus-outer{border:0}.pizyds_rain .form-range::-webkit-slider-thumb{width:1rem;height:1rem;margin-top:-0.25rem;background-color:#0d6efd;border:0;border-radius:1rem;-webkit-transition:background-color .15s ease-in-out,border-color .15s ease-in-out,box-shadow .15s ease-in-out;transition:background-color .15s ease-in-out,border-color .15s ease-in-out,box-shadow .15s ease-in-out;-webkit-appearance:none;appearance:none}@media(prefers-reduced-motion: reduce){.pizyds_rain .form-range::-webkit-slider-thumb{-webkit-transition:none;transition:none}}.pizyds_rain .form-range::-webkit-slider-thumb:active{background-color:#b6d4fe}.pizyds_rain .form-range::-webkit-slider-runnable-track{width:100%;height:.5rem;color:transparent;cursor:pointer;background-color:#dee2e6;border-color:transparent;border-radius:1rem}.pizyds_rain .form-range::-moz-range-thumb{width:1rem;height:1rem;background-color:#0d6efd;border:0;border-radius:1rem;-moz-transition:background-color .15s ease-in-out,border-color .15s ease-in-out,box-shadow .15s ease-in-out;transition:background-color .15s ease-in-out,border-color .15s ease-in-out,box-shadow .15s ease-in-out;-moz-appearance:none;appearance:none}@media(prefers-reduced-motion: reduce){.pizyds_rain .form-range::-moz-range-thumb{-moz-transition:none;transition:none}}.pizyds_rain .form-range::-moz-range-thumb:active{background-color:#b6d4fe}.pizyds_rain .form-range::-moz-range-track{width:100%;height:.5rem;color:transparent;cursor:pointer;background-color:#dee2e6;border-color:transparent;border-radius:1rem}.pizyds_rain .form-range:disabled{pointer-events:none}.pizyds_rain .form-range:disabled::-webkit-slider-thumb{background-color:#adb5bd}.pizyds_rain .form-range:disabled::-moz-range-thumb{background-color:#adb5bd}.pizyds_rain .form-floating{position:relative}.pizyds_rain .form-floating>.form-control,.pizyds_rain .form-floating>.form-select{height:calc(3.5rem + 2px);line-height:1.25}.pizyds_rain .form-floating>label{position:absolute;top:0;left:0;height:100%;padding:1rem .75rem;pointer-events:none;border:1px solid transparent;transform-origin:0 0;transition:opacity .1s ease-in-out,transform .1s ease-in-out}@media(prefers-reduced-motion: reduce){.pizyds_rain .form-floating>label{transition:none}}.pizyds_rain .form-floating>.form-control{padding:1rem .75rem}.pizyds_rain .form-floating>.form-control::-moz-placeholder{color:transparent}.pizyds_rain .form-floating>.form-control::placeholder{color:transparent}.pizyds_rain .form-floating>.form-control:not(:-moz-placeholder-shown){padding-top:1.625rem;padding-bottom:.625rem}.pizyds_rain .form-floating>.form-control:focus,.pizyds_rain .form-floating>.form-control:not(:placeholder-shown){padding-top:1.625rem;padding-bottom:.625rem}.pizyds_rain .form-floating>.form-control:-webkit-autofill{padding-top:1.625rem;padding-bottom:.625rem}.pizyds_rain .form-floating>.form-select{padding-top:1.625rem;padding-bottom:.625rem}.pizyds_rain .form-floating>.form-control:not(:-moz-placeholder-shown)~label{opacity:.65;transform:scale(0.85) translateY(-0.5rem) translateX(0.15rem)}.pizyds_rain .form-floating>.form-control:focus~label,.pizyds_rain .form-floating>.form-control:not(:placeholder-shown)~label,.pizyds_rain .form-floating>.form-select~label{opacity:.65;transform:scale(0.85) translateY(-0.5rem) translateX(0.15rem)}.pizyds_rain .form-floating>.form-control:-webkit-autofill~label{opacity:.65;transform:scale(0.85) translateY(-0.5rem) translateX(0.15rem)}.pizyds_rain .input-group{position:relative;display:flex;flex-wrap:wrap;align-items:stretch;width:100%}.pizyds_rain .input-group>.form-control,.pizyds_rain .input-group>.form-select{position:relative;flex:1 1 auto;width:1%;min-width:0}.pizyds_rain .input-group>.form-control:focus,.pizyds_rain .input-group>.form-select:focus{z-index:3}.pizyds_rain .input-group .btn{position:relative;z-index:2}.pizyds_rain .input-group .btn:focus{z-index:3}.pizyds_rain .input-group-text{display:flex;align-items:center;padding:.375rem .75rem;font-size:1rem;font-weight:400;line-height:1.5;color:#212529;text-align:center;white-space:nowrap;background-color:#e9ecef;border:1px solid #ced4da;border-radius:.25rem}.pizyds_rain .input-group-lg>.form-control,.pizyds_rain .input-group-lg>.form-select,.pizyds_rain .input-group-lg>.input-group-text,.pizyds_rain .input-group-lg>.btn{padding:.5rem 1rem;font-size:1.25rem;border-radius:.3rem}.pizyds_rain .input-group-sm>.form-control,.pizyds_rain .input-group-sm>.form-select,.pizyds_rain .input-group-sm>.input-group-text,.pizyds_rain .input-group-sm>.btn{padding:.25rem .5rem;font-size:0.875rem;border-radius:.2rem}.pizyds_rain .input-group-lg>.form-select,.pizyds_rain .input-group-sm>.form-select{padding-right:3rem}.pizyds_rain .input-group:not(.has-validation)>:not(:last-child):not(.dropdown-toggle):not(.dropdown-menu),.pizyds_rain .input-group:not(.has-validation)>.dropdown-toggle:nth-last-child(n+3){border-top-right-radius:0;border-bottom-right-radius:0}.pizyds_rain .input-group.has-validation>:nth-last-child(n+3):not(.dropdown-toggle):not(.dropdown-menu),.pizyds_rain .input-group.has-validation>.dropdown-toggle:nth-last-child(n+4){border-top-right-radius:0;border-bottom-right-radius:0}.pizyds_rain .input-group>:not(:first-child):not(.dropdown-menu):not(.valid-tooltip):not(.valid-feedback):not(.invalid-tooltip):not(.invalid-feedback){margin-left:-1px;border-top-left-radius:0;border-bottom-left-radius:0}.pizyds_rain .valid-feedback{display:none;width:100%;margin-top:.25rem;font-size:0.875em;color:#198754}.pizyds_rain .valid-tooltip{position:absolute;top:100%;z-index:5;display:none;max-width:100%;padding:.25rem .5rem;margin-top:.1rem;font-size:0.875rem;color:#fff;background-color:rgba(25,135,84,.9);border-radius:.25rem}.was-validated .pizyds_rain:valid~.valid-feedback,.was-validated .pizyds_rain:valid~.valid-tooltip,.pizyds_rain.is-valid~.valid-feedback,.pizyds_rain.is-valid~.valid-tooltip{display:block}.was-validated .pizyds_rain .form-control:valid,.pizyds_rain .form-control.is-valid{border-color:#198754;padding-right:calc(1.5em + 0.75rem);background-image:url(\"data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3e%3cpath fill='%23198754' d='M2.3 6.73L.6 4.53c-.4-1.04.46-1.4 1.1-.8l1.1 1.4 3.4-3.8c.6-.63 1.6-.27 1.2.7l-4 4.6c-.43.5-.8.4-1.1.1z'/%3e%3c/svg%3e\");background-repeat:no-repeat;background-position:right calc(0.375em + 0.1875rem) center;background-size:calc(0.75em + 0.375rem) calc(0.75em + 0.375rem)}.was-validated .pizyds_rain .form-control:valid:focus,.pizyds_rain .form-control.is-valid:focus{border-color:#198754;box-shadow:0 0 0 .25rem rgba(25,135,84,.25)}.was-validated .pizyds_rain textarea.form-control:valid,.pizyds_rain textarea.form-control.is-valid{padding-right:calc(1.5em + 0.75rem);background-position:top calc(0.375em + 0.1875rem) right calc(0.375em + 0.1875rem)}.was-validated .pizyds_rain .form-select:valid,.pizyds_rain .form-select.is-valid{border-color:#198754}.was-validated .pizyds_rain .form-select:valid:not([multiple]):not([size]),.was-validated .pizyds_rain .form-select:valid:not([multiple])[size=\"1\"],.pizyds_rain .form-select.is-valid:not([multiple]):not([size]),.pizyds_rain .form-select.is-valid:not([multiple])[size=\"1\"]{padding-right:4.125rem;background-image:url(\"data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e\"),url(\"data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3e%3cpath fill='%23198754' d='M2.3 6.73L.6 4.53c-.4-1.04.46-1.4 1.1-.8l1.1 1.4 3.4-3.8c.6-.63 1.6-.27 1.2.7l-4 4.6c-.43.5-.8.4-1.1.1z'/%3e%3c/svg%3e\");background-position:right .75rem center,center right 2.25rem;background-size:16px 12px,calc(0.75em + 0.375rem) calc(0.75em + 0.375rem)}.was-validated .pizyds_rain .form-select:valid:focus,.pizyds_rain .form-select.is-valid:focus{border-color:#198754;box-shadow:0 0 0 .25rem rgba(25,135,84,.25)}.was-validated .pizyds_rain .form-check-input:valid,.pizyds_rain .form-check-input.is-valid{border-color:#198754}.was-validated .pizyds_rain .form-check-input:valid:checked,.pizyds_rain .form-check-input.is-valid:checked{background-color:#198754}.was-validated .pizyds_rain .form-check-input:valid:focus,.pizyds_rain .form-check-input.is-valid:focus{box-shadow:0 0 0 .25rem rgba(25,135,84,.25)}.was-validated .pizyds_rain .form-check-input:valid~.form-check-label,.pizyds_rain .form-check-input.is-valid~.form-check-label{color:#198754}.pizyds_rain .form-check-inline .form-check-input~.valid-feedback{margin-left:.5em}.was-validated .pizyds_rain .input-group .form-control:valid,.pizyds_rain .input-group .form-control.is-valid,.was-validated .pizyds_rain .input-group .form-select:valid,.pizyds_rain .input-group .form-select.is-valid{z-index:1}.was-validated .pizyds_rain .input-group .form-control:valid:focus,.pizyds_rain .input-group .form-control.is-valid:focus,.was-validated .pizyds_rain .input-group .form-select:valid:focus,.pizyds_rain .input-group .form-select.is-valid:focus{z-index:3}.pizyds_rain .invalid-feedback{display:none;width:100%;margin-top:.25rem;font-size:0.875em;color:#dc3545}.pizyds_rain .invalid-tooltip{position:absolute;top:100%;z-index:5;display:none;max-width:100%;padding:.25rem .5rem;margin-top:.1rem;font-size:0.875rem;color:#fff;background-color:rgba(220,53,69,.9);border-radius:.25rem}.was-validated .pizyds_rain:invalid~.invalid-feedback,.was-validated .pizyds_rain:invalid~.invalid-tooltip,.pizyds_rain.is-invalid~.invalid-feedback,.pizyds_rain.is-invalid~.invalid-tooltip{display:block}.was-validated .pizyds_rain .form-control:invalid,.pizyds_rain .form-control.is-invalid{border-color:#dc3545;padding-right:calc(1.5em + 0.75rem);background-image:url(\"data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' width='12' height='12' fill='none' stroke='%23dc3545'%3e%3ccircle cx='6' cy='6' r='4.5'/%3e%3cpath stroke-linejoin='round' d='M5.8 3.6h.4L6 6.5z'/%3e%3ccircle cx='6' cy='8.2' r='.6' fill='%23dc3545' stroke='none'/%3e%3c/svg%3e\");background-repeat:no-repeat;background-position:right calc(0.375em + 0.1875rem) center;background-size:calc(0.75em + 0.375rem) calc(0.75em + 0.375rem)}.was-validated .pizyds_rain .form-control:invalid:focus,.pizyds_rain .form-control.is-invalid:focus{border-color:#dc3545;box-shadow:0 0 0 .25rem rgba(220,53,69,.25)}.was-validated .pizyds_rain textarea.form-control:invalid,.pizyds_rain textarea.form-control.is-invalid{padding-right:calc(1.5em + 0.75rem);background-position:top calc(0.375em + 0.1875rem) right calc(0.375em + 0.1875rem)}.was-validated .pizyds_rain .form-select:invalid,.pizyds_rain .form-select.is-invalid{border-color:#dc3545}.was-validated .pizyds_rain .form-select:invalid:not([multiple]):not([size]),.was-validated .pizyds_rain .form-select:invalid:not([multiple])[size=\"1\"],.pizyds_rain .form-select.is-invalid:not([multiple]):not([size]),.pizyds_rain .form-select.is-invalid:not([multiple])[size=\"1\"]{padding-right:4.125rem;background-image:url(\"data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e\"),url(\"data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' width='12' height='12' fill='none' stroke='%23dc3545'%3e%3ccircle cx='6' cy='6' r='4.5'/%3e%3cpath stroke-linejoin='round' d='M5.8 3.6h.4L6 6.5z'/%3e%3ccircle cx='6' cy='8.2' r='.6' fill='%23dc3545' stroke='none'/%3e%3c/svg%3e\");background-position:right .75rem center,center right 2.25rem;background-size:16px 12px,calc(0.75em + 0.375rem) calc(0.75em + 0.375rem)}.was-validated .pizyds_rain .form-select:invalid:focus,.pizyds_rain .form-select.is-invalid:focus{border-color:#dc3545;box-shadow:0 0 0 .25rem rgba(220,53,69,.25)}.was-validated .pizyds_rain .form-check-input:invalid,.pizyds_rain .form-check-input.is-invalid{border-color:#dc3545}.was-validated .pizyds_rain .form-check-input:invalid:checked,.pizyds_rain .form-check-input.is-invalid:checked{background-color:#dc3545}.was-validated .pizyds_rain .form-check-input:invalid:focus,.pizyds_rain .form-check-input.is-invalid:focus{box-shadow:0 0 0 .25rem rgba(220,53,69,.25)}.was-validated .pizyds_rain .form-check-input:invalid~.form-check-label,.pizyds_rain .form-check-input.is-invalid~.form-check-label{color:#dc3545}.pizyds_rain .form-check-inline .form-check-input~.invalid-feedback{margin-left:.5em}.was-validated .pizyds_rain .input-group .form-control:invalid,.pizyds_rain .input-group .form-control.is-invalid,.was-validated .pizyds_rain .input-group .form-select:invalid,.pizyds_rain .input-group .form-select.is-invalid{z-index:2}.was-validated .pizyds_rain .input-group .form-control:invalid:focus,.pizyds_rain .input-group .form-control.is-invalid:focus,.was-validated .pizyds_rain .input-group .form-select:invalid:focus,.pizyds_rain .input-group .form-select.is-invalid:focus{z-index:3}.pizyds-report-controls{position:relative;flex-shrink:0;margin-right:16px;font-size:14px}.pizyds-report-controls #pizyds_rain_waiting{display:flex;gap:8px;align-items:center}.pizyds-report-controls [hidden]{display:none !important}.pizyds-report-controls button{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 8px;border:0;border-radius:6px;background:transparent;color:#3d7bff;font:inherit;cursor:pointer}.pizyds-report-controls button:hover{background:rgba(123,135,178,.1)}.pizyds-report-controls button:focus-visible{outline:2px solid #3d7bff;outline-offset:2px}.pizyds-report-controls button:disabled{cursor:wait;opacity:.6}.pizyds-report-controls button svg{width:16px;height:16px}.pizyds-report-controls .popover{width:-moz-max-content;width:max-content;max-width:min(360px, calc(100vw - 24px))}.pizyds-report-controls #pizyds_rain_running{font-size:13px;white-space:nowrap}.pizyds-report-controls #pizyds_rain_batch_status{display:inline-block;max-width:140px;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}.pizyds-report-controls .pizyds-courseware-list{position:absolute;right:0;top:calc(100% + 8px);z-index:1070;width:min(380px, calc(100vw - 24px));max-height:min(480px, calc(100vh - 72px));overflow-y:auto;padding:14px;background:#fff;border:1px solid #ccc;border-radius:6px;box-shadow:0 2px 8px #0002;color:#333;white-space:normal}.pizyds-report-controls .pizyds-courseware-list .pizyds-courseware-notice{margin:6px 0;color:#a43b00}.pizyds-report-controls .pizyds-courseware-list .pizyds-courseware-item{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #eee;padding:8px 0}.pizyds-report-controls .pizyds-courseware-list .pizyds-courseware-item>span{overflow-wrap:anywhere;min-width:0}.pizyds-report-controls .pizyds-courseware-list button{flex-shrink:0}.lesson-header.pizyds-report-header .lesson-header-left{min-width:0;overflow:hidden}.lesson-header.pizyds-report-header .lesson-title{min-width:0}.lesson-header.pizyds-report-header>.box-start{flex-shrink:0}.pizyds-report-overlay{position:fixed;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:rgba(255,255,255,.88);color:#333;font:15px Arial,sans-serif}.pizyds-report-overlay button{padding:8px 16px;cursor:pointer}@media(max-width: 1099px){.lesson-header.pizyds-report-header .lesson-time{display:none}}@media(max-width: 799px){.pizyds-report-controls .pizyds-download-label{display:none}}", ""]);
 // Exports
@@ -4021,7 +4023,7 @@ ___CSS_LOADER_EXPORT___.push([module.id, ".pizyds_rain .disabledField{pointer-ev
 
 /***/ },
 
-/***/ 314
+/***/ 896
 (module) {
 
 "use strict";
@@ -4094,7 +4096,7 @@ module.exports = function (cssWithMappingToString) {
 
 /***/ },
 
-/***/ 907
+/***/ 361
 (module) {
 
 (function(f){if(true){module.exports=f()}else // removed by dead control flow
@@ -5761,7 +5763,7 @@ module.exports={
 
 /***/ },
 
-/***/ 345
+/***/ 23
 (module, exports) {
 
 exports = module.exports = SemVer
@@ -7466,7 +7468,7 @@ let __webpack_exports__ = {};
 (() => {
 "use strict";
 
-// MODULE: ./node_modules/style-loader/dist/runtime/getTarget.js
+// MODULE: ../pr-submission/yuketang_pdf-main/node_modules/style-loader/dist/runtime/getTarget.js
 var getTarget_namespaceFn = /*#__PURE__*/__webpack_require__.cw(function(module, exports) {
 
 
@@ -7497,7 +7499,7 @@ function getTarget(target) {
 module.exports = getTarget;
 });
 
-// MODULE: ./node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js
+// MODULE: ../pr-submission/yuketang_pdf-main/node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js
 var injectStylesIntoStyleTag_namespaceFn = /*#__PURE__*/__webpack_require__.cw(function(module, exports) {
 
 
@@ -7598,7 +7600,7 @@ module.exports = function (list, options) {
 };
 });
 
-// MODULE: ./node_modules/style-loader/dist/runtime/insertStyleElement.js
+// MODULE: ../pr-submission/yuketang_pdf-main/node_modules/style-loader/dist/runtime/insertStyleElement.js
 var insertStyleElement_namespaceFn = /*#__PURE__*/__webpack_require__.cw(function(module, exports) {
 
 
@@ -7613,7 +7615,7 @@ function insertStyleElement(options) {
 module.exports = insertStyleElement;
 });
 
-// MODULE: ./node_modules/style-loader/dist/runtime/styleDomAPI.js
+// MODULE: ../pr-submission/yuketang_pdf-main/node_modules/style-loader/dist/runtime/styleDomAPI.js
 var styleDomAPI_namespaceFn = /*#__PURE__*/__webpack_require__.cw(function(module, exports) {
 
 
@@ -7678,8 +7680,8 @@ autoGMValue(env_config, "env_config");
 //编译信息
 var build_info = {
     name: "rain-classroom-pdf-direct-download",
-    version: "1.4.0",
-    timestamp: 1789106730916,
+    version: "1.5.0",
+    timestamp: 1798596089110,
 }
 
 //对自动添加客观题答案到PPT页面的配置
@@ -7695,6 +7697,15 @@ var ans_config = {
     }
 };
 autoGMValue(ans_config, "ans_config");
+
+//按网页端标注的原课件页码重排并自动去重
+var order_config = {
+    _enabled: true,
+    text: {
+        enabled: "按课件原页码重排去重"
+    }
+};
+autoGMValue(order_config, "order_config");
 
 //网址分类规则
 var url_match = [{
@@ -7743,6 +7754,7 @@ var time_object = {
 }
 
 var update_info_list = {
+    '1.5.0': `支持按课件原页码重排并自动去重；全量切换为通过校验的 cdnjs 镜像源；修复报告页跳页与无打印菜单容错；新增通用课件悬浮导出模块`,
     '1.4.0': `移除 DRM 设置、RSA/AES 加密、PDF 元数据注入及相关依赖，改为显示版权提醒；同步更新项目维护信息与 GitHub 地址`,
     '1.3.5': `旧版课堂页面支持自动等待习题并附加答案，采集失败时提示重试，下载后恢复页面状态`,
     '1.3.4': `支持新版课堂报告页，按实际课件提供单份下载和全部分别下载，自动附加习题答案，保留旧版兼容`,
@@ -7755,15 +7767,15 @@ var update_info = update_info_list[build_info.version] ?
   update_info_list[build_info.version] : 
   '好像没有更新信息';
 
-;// ./node_modules/bootstrap-icons/icons/file-earmark-pdf.svg
+;// ../pr-submission/yuketang_pdf-main/node_modules/bootstrap-icons/icons/file-earmark-pdf.svg
 const file_earmark_pdf_namespaceObject = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" class=\"bi bi-file-earmark-pdf\" viewBox=\"0 0 16 16\">\n  <path d=\"M14 14V4.5L9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2zM9.5 3A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h5.5v2z\"/>\n  <path d=\"M4.603 14.087a.81.81 0 0 1-.438-.42c-.195-.388-.13-.776.08-1.102.198-.307.526-.568.897-.787a7.68 7.68 0 0 1 1.482-.645 19.697 19.697 0 0 0 1.062-2.227 7.269 7.269 0 0 1-.43-1.295c-.086-.4-.119-.796-.046-1.136.075-.354.274-.672.65-.823.192-.077.4-.12.602-.077a.7.7 0 0 1 .477.365c.088.164.12.356.127.538.007.188-.012.396-.047.614-.084.51-.27 1.134-.52 1.794a10.954 10.954 0 0 0 .98 1.686 5.753 5.753 0 0 1 1.334.05c.364.066.734.195.96.465.12.144.193.32.2.518.007.192-.047.382-.138.563a1.04 1.04 0 0 1-.354.416.856.856 0 0 1-.51.138c-.331-.014-.654-.196-.933-.417a5.712 5.712 0 0 1-.911-.95 11.651 11.651 0 0 0-1.997.406 11.307 11.307 0 0 1-1.02 1.51c-.292.35-.609.656-.927.787a.793.793 0 0 1-.58.029zm1.379-1.901c-.166.076-.32.156-.459.238-.328.194-.541.383-.647.547-.094.145-.096.25-.04.361.01.022.02.036.026.044a.266.266 0 0 0 .035-.012c.137-.056.355-.235.635-.572a8.18 8.18 0 0 0 .45-.606zm1.64-1.33a12.71 12.71 0 0 1 1.01-.193 11.744 11.744 0 0 1-.51-.858 20.801 20.801 0 0 1-.5 1.05zm2.446.45c.15.163.296.3.435.41.24.19.407.253.498.256a.107.107 0 0 0 .07-.015.307.307 0 0 0 .094-.125.436.436 0 0 0 .059-.2.095.095 0 0 0-.026-.063c-.052-.062-.2-.152-.518-.209a3.876 3.876 0 0 0-.612-.053zM8.078 7.8a6.7 6.7 0 0 0 .2-.828c.031-.188.043-.343.038-.465a.613.613 0 0 0-.032-.198.517.517 0 0 0-.145.04c-.087.035-.158.106-.196.283-.04.192-.03.469.046.822.024.111.054.227.09.346z\"/>\n</svg>";
-;// ./node_modules/bootstrap-icons/icons/gear-fill.svg
+;// ../pr-submission/yuketang_pdf-main/node_modules/bootstrap-icons/icons/gear-fill.svg
 const gear_fill_namespaceObject = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" class=\"bi bi-gear-fill\" viewBox=\"0 0 16 16\">\n  <path d=\"M9.405 1.05c-.413-1.4-2.397-1.4-2.81 0l-.1.34a1.464 1.464 0 0 1-2.105.872l-.31-.17c-1.283-.698-2.686.705-1.987 1.987l.169.311c.446.82.023 1.841-.872 2.105l-.34.1c-1.4.413-1.4 2.397 0 2.81l.34.1a1.464 1.464 0 0 1 .872 2.105l-.17.31c-.698 1.283.705 2.686 1.987 1.987l.311-.169a1.464 1.464 0 0 1 2.105.872l.1.34c.413 1.4 2.397 1.4 2.81 0l.1-.34a1.464 1.464 0 0 1 2.105-.872l.31.17c1.283.698 2.686-.705 1.987-1.987l-.169-.311a1.464 1.464 0 0 1 .872-2.105l.34-.1c1.4-.413 1.4-2.397 0-2.81l-.34-.1a1.464 1.464 0 0 1-.872-2.105l.17-.31c.698-1.283-.705-2.686-1.987-1.987l-.311.169a1.464 1.464 0 0 1-2.105-.872l-.1-.34zM8 10.93a2.929 2.929 0 1 1 0-5.86 2.929 2.929 0 0 1 0 5.858z\"/>\n</svg>";
 ;// external "jQuery"
 const external_jQuery_namespaceObject = jQuery;
 var external_jQuery_default = /*#__PURE__*/__webpack_require__.n(external_jQuery_namespaceObject);
-// EXTERNAL MODULE: ./node_modules/semver/semver.js
-var semver = __webpack_require__(345);
+// EXTERNAL MODULE: ../pr-submission/yuketang_pdf-main/node_modules/semver/semver.js
+var semver = __webpack_require__(23);
 ;// ./src/libs/jpeg_source.js
 /**
  * 只允许无需浏览器旋转/色彩校正的 8-bit RGB JPEG 直嵌。
@@ -8128,32 +8140,32 @@ function getHeaderMessage(){
     return temp
 }
 ;// ./src/ejs/ejs_pizyds_rain_conf_panel.ejs
-const ejs_pizyds_rain_conf_panel_namespaceObject = "<div id=\"pizyds_rain_header_field\">\r\n    <p>\r\n        版本：<%= BUILD_VERSION %>&nbsp;&nbsp;|&nbsp;&nbsp;编译时间：<%= BUILD_TIME %><br/>\r\n        脚本开源维护中，欢迎&nbsp;<a href=\"https://www.pizyds.com/rain-classroom-pdf-direct-download/\" target=\"_blank\" class=\"no-text-decoration\">反馈问题</a><br/>\r\n    </p>\r\n    <p id=\"pizyds_rain_header_message\" class=\"text-emphasis\">\r\n        <%- HEADER_MESSAGE %>\r\n    </p>\r\n</div>\n\n<div class=\"copyright-notice\">注意版权问题，下载的 PDF 自行使用不要随意发布</div>\n\n<hr/>\n\n<div id=\"pizyds_rain_switch_field\">\n    <div class=\"form-check form-switch form-check-inline\">\n        <input class=\"form-check-input\" type=\"checkbox\" id=\"pizyds_rain_answer_switch\" <%= ANS_ENABLED ? \"checked\" : \"\" %>>\r\n        <label class=\"form-check-label\" for=\"pizyds_rain_answer_switch\" title=\"仅支持“课堂”类型的课件\">选择题答案</label>\r\n    </div>\r\n\r\n</div>\n\r\n<hr/>\r\n\r\n<div id=\"pizyds_rain_answer_font_size_field\" class=\"<%= ANS_ENABLED ? \"\" : \"disabledField\" %>\">\r\n    <label for=\"pizyds_rain_answer_font_size_range\" class=\"form-label\">\r\n        答案字号&nbsp;\r\n        <span id=\"pizyds_rain_answer_font_size_show\"><%= FONT_SIZE %></span>\r\n    </label>\r\n    <span id=\"pizyds_rain_answer_font_size_default\" title=\"复位\">\r\n        <%- DEFAULT_SVG %>\r\n    </span>\r\n    <input id=\"pizyds_rain_answer_font_size_range\" type=\"range\" class=\"form-range\" min=\"0\" max=\"80\" step=\"1\" value=\"<%= FONT_SIZE %>\" <%= ANS_ENABLED ? \"\" : \"disabled\" %>>\r\n</div>\r\n\r\n<div id=\"pizyds_rain_footer_field\">\r\n    <span class=\"footer-span\">\r\n        - &nbsp; \r\n        <a href=\"https://www.pizyds.com/rain-classroom-pdf-direct-download/\" target=\"_blank\" title=\"主页\">\r\n            <%- HOUSE_SVG %>\r\n        </a>\r\n        &nbsp; | &nbsp; \r\n        <a href=\"https://github.com/Nanboom233/yuketang_pdf\" target=\"_blank\" title=\"Github\">\r\n            <%- GITHUB_SVG %>\r\n        </a>\r\n        &nbsp; | &nbsp; \r\n        <a href=\"https://greasyfork.org/scripts/595311\" target=\"_blank\" title=\"Greasy Fork\">\n            <%- CODE_SVG %>\r\n        </a>\r\n        &nbsp; -\r\n    </span>\r\n</div>\r\n";
+const ejs_pizyds_rain_conf_panel_namespaceObject = "<div id=\"pizyds_rain_header_field\">\n    <p>\n        版本：<%= BUILD_VERSION %>&nbsp;&nbsp;|&nbsp;&nbsp;编译时间：<%= BUILD_TIME %><br/>\n        增强版维护中，欢迎&nbsp;<a href=\"https://github.com/chaohanxuanplus-a11y/yuketang_pdf/issues\" target=\"_blank\" class=\"no-text-decoration\">反馈问题</a><br/>\n    </p>\n    <p id=\"pizyds_rain_header_message\" class=\"text-emphasis\">\n        <%- HEADER_MESSAGE %>\n    </p>\n</div>\n\n<div class=\"copyright-notice\">注意版权问题，下载的 PDF 自行使用不要随意发布</div>\n\n<hr/>\n\n<div id=\"pizyds_rain_switch_field\">\n    <div class=\"form-check form-switch\">\n        <input class=\"form-check-input\" type=\"checkbox\" id=\"pizyds_rain_answer_switch\" <%= ANS_ENABLED ? \"checked\" : \"\" %>>\n        <label class=\"form-check-label\" for=\"pizyds_rain_answer_switch\" title=\"仅支持“课堂”类型的课件\">选择题答案</label>\n    </div>\n    <div class=\"form-check form-switch\" style=\"margin-top: 6px;\">\n        <input class=\"form-check-input\" type=\"checkbox\" id=\"pizyds_rain_order_switch\" <%= ORDER_ENABLED ? \"checked\" : \"\" %>>\n        <label class=\"form-check-label\" for=\"pizyds_rain_order_switch\" title=\"按网页标注的课件页码（如 P1、P2）恢复原课件顺序，并自动去除重复播放页\">按课件原页码重排去重</label>\n    </div>\n</div>\n\n<hr/>\n\n<div id=\"pizyds_rain_answer_font_size_field\" class=\"<%= ANS_ENABLED ? \"\" : \"disabledField\" %>\">\n    <label for=\"pizyds_rain_answer_font_size_range\" class=\"form-label\">\n        答案字号&nbsp;\n        <span id=\"pizyds_rain_answer_font_size_show\"><%= FONT_SIZE %></span>\n    </label>\n    <span id=\"pizyds_rain_answer_font_size_default\" title=\"复位\">\n        <%- DEFAULT_SVG %>\n    </span>\n    <input id=\"pizyds_rain_answer_font_size_range\" type=\"range\" class=\"form-range\" min=\"0\" max=\"80\" step=\"1\" value=\"<%= FONT_SIZE %>\" <%= ANS_ENABLED ? \"\" : \"disabled\" %>>\n</div>\n\n<div id=\"pizyds_rain_footer_field\">\n    <span class=\"footer-span\">\n        - &nbsp; \n        <a href=\"https://www.pizyds.com/rain-classroom-pdf-direct-download/\" target=\"_blank\" title=\"原版主页\">\n            <%- HOUSE_SVG %>\n        </a>\n        &nbsp; | &nbsp; \n        <a href=\"https://github.com/chaohanxuanplus-a11y/yuketang_pdf\" target=\"_blank\" title=\"GitHub\">\n            <%- GITHUB_SVG %>\n        </a>\n        &nbsp; | &nbsp; \n        <a href=\"https://github.com/chaohanxuanplus-a11y/yuketang_pdf/releases\" target=\"_blank\" title=\"Releases\">\n            <%- CODE_SVG %>\n        </a>\n        &nbsp; -\n    </span>\n</div>\n";
 ;// ./src/ejs/ejs_pizyds_rain_conf_title.ejs
-const ejs_pizyds_rain_conf_title_namespaceObject = "雨课堂课件PDF下载工具";
-// EXTERNAL MODULE: ./node_modules/ejs/ejs.js
-var ejs = __webpack_require__(907);
+const ejs_pizyds_rain_conf_title_namespaceObject = "雨课堂课件PDF下载工具 (增强版)\n";
+// EXTERNAL MODULE: ../pr-submission/yuketang_pdf-main/node_modules/ejs/ejs.js
+var ejs = __webpack_require__(361);
 var ejs_default = /*#__PURE__*/__webpack_require__.n(ejs);
-// EXTERNAL MODULE: ./node_modules/bootstrap/js/dist/popover.js
-var popover = __webpack_require__(91);
-;// ./node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js
+// EXTERNAL MODULE: ../pr-submission/yuketang_pdf-main/node_modules/bootstrap/js/dist/popover.js
+var popover = __webpack_require__(593);
+;// ../pr-submission/yuketang_pdf-main/node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js
 injectStylesIntoStyleTag_namespaceFn();
 
 function injectStylesIntoStyleTag_default() { return injectStylesIntoStyleTag_default.c || (injectStylesIntoStyleTag_default.c = __webpack_require__.n(injectStylesIntoStyleTag_namespaceFn())); }
-;// ./node_modules/style-loader/dist/runtime/styleDomAPI.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/style-loader/dist/runtime/styleDomAPI.js
 styleDomAPI_namespaceFn();
 
 function styleDomAPI_default() { return styleDomAPI_default.c || (styleDomAPI_default.c = __webpack_require__.n(styleDomAPI_namespaceFn())); }
-;// ./node_modules/style-loader/dist/runtime/getTarget.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/style-loader/dist/runtime/getTarget.js
 getTarget_namespaceFn();
 
 function getTarget_default() { return getTarget_default.c || (getTarget_default.c = __webpack_require__.n(getTarget_namespaceFn())); }
-;// ./node_modules/style-loader/dist/runtime/insertStyleElement.js
+;// ../pr-submission/yuketang_pdf-main/node_modules/style-loader/dist/runtime/insertStyleElement.js
 insertStyleElement_namespaceFn();
 
 function insertStyleElement_default() { return insertStyleElement_default.c || (insertStyleElement_default.c = __webpack_require__.n(insertStyleElement_namespaceFn())); }
-// EXTERNAL MODULE: ./node_modules/css-loader/dist/cjs.js!./node_modules/postcss-loader/dist/cjs.js!./node_modules/sass-loader/dist/cjs.js!./src/styles/css_pizyds_rain.scss
-var css_pizyds_rain = __webpack_require__(220);
+// EXTERNAL MODULE: ../pr-submission/yuketang_pdf-main/node_modules/css-loader/dist/cjs.js!../pr-submission/yuketang_pdf-main/node_modules/postcss-loader/dist/cjs.js!../pr-submission/yuketang_pdf-main/node_modules/sass-loader/dist/cjs.js!./src/styles/css_pizyds_rain.scss
+var css_pizyds_rain = __webpack_require__(800);
 ;// ./src/styles/css_pizyds_rain.scss
 
       
@@ -8206,13 +8218,13 @@ var css_pizyds_rain_update = injectStylesIntoStyleTag_default()()(css_pizyds_rai
 
        /* harmony default export */ const styles_css_pizyds_rain = (css_pizyds_rain/* default */.A && css_pizyds_rain/* default */.A.locals ? css_pizyds_rain/* default */.A.locals : undefined);
 
-;// ./node_modules/bootstrap-icons/icons/arrow-return-left.svg
+;// ../pr-submission/yuketang_pdf-main/node_modules/bootstrap-icons/icons/arrow-return-left.svg
 const arrow_return_left_namespaceObject = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" class=\"bi bi-arrow-return-left\" viewBox=\"0 0 16 16\">\n  <path fill-rule=\"evenodd\" d=\"M14.5 1.5a.5.5 0 0 1 .5.5v4.8a2.5 2.5 0 0 1-2.5 2.5H2.707l3.347 3.346a.5.5 0 0 1-.708.708l-4.2-4.2a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 8.3H12.5A1.5 1.5 0 0 0 14 6.8V2a.5.5 0 0 1 .5-.5z\"/>\n</svg>";
-;// ./node_modules/bootstrap-icons/icons/github.svg
+;// ../pr-submission/yuketang_pdf-main/node_modules/bootstrap-icons/icons/github.svg
 const github_namespaceObject = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" class=\"bi bi-github\" viewBox=\"0 0 16 16\">\n  <path d=\"M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z\"/>\n</svg>";
-;// ./node_modules/bootstrap-icons/icons/house.svg
+;// ../pr-submission/yuketang_pdf-main/node_modules/bootstrap-icons/icons/house.svg
 const house_namespaceObject = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" class=\"bi bi-house\" viewBox=\"0 0 16 16\">\n  <path fill-rule=\"evenodd\" d=\"M2 13.5V7h1v6.5a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V7h1v6.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 13.5zm11-11V6l-2-2V2.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5z\"/>\n  <path fill-rule=\"evenodd\" d=\"M7.293 1.5a1 1 0 0 1 1.414 0l6.647 6.646a.5.5 0 0 1-.708.708L8 2.207 1.354 8.854a.5.5 0 1 1-.708-.708L7.293 1.5z\"/>\n</svg>";
-;// ./node_modules/bootstrap-icons/icons/code-slash.svg
+;// ../pr-submission/yuketang_pdf-main/node_modules/bootstrap-icons/icons/code-slash.svg
 const code_slash_namespaceObject = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" class=\"bi bi-code-slash\" viewBox=\"0 0 16 16\">\n  <path d=\"M10.478 1.647a.5.5 0 1 0-.956-.294l-4 13a.5.5 0 0 0 .956.294l4-13zM4.854 4.146a.5.5 0 0 1 0 .708L1.707 8l3.147 3.146a.5.5 0 0 1-.708.708l-3.5-3.5a.5.5 0 0 1 0-.708l3.5-3.5a.5.5 0 0 1 .708 0zm6.292 0a.5.5 0 0 0 0 .708L14.293 8l-3.147 3.146a.5.5 0 0 0 .708.708l3.5-3.5a.5.5 0 0 0 0-.708l-3.5-3.5a.5.5 0 0 0-.708 0z\"/>\n</svg>";
 ;// ./src/libs/conf_panel.js
 __webpack_require__.dn(conf_panel);
@@ -8240,6 +8252,7 @@ __webpack_require__.dn(conf_panel);
         BUILD_VERSION: build_info.version,
         BUILD_TIME: formatDate(new Date(build_info.timestamp)),
         ANS_ENABLED: ans_config.enabled,
+        ORDER_ENABLED: order_config.enabled,
         FONT_SIZE: ans_config.fontSize,
         HEADER_MESSAGE: getHeaderMessage(),
         DEFAULT_SVG: adjustSVGSize(arrow_return_left_namespaceObject, 12),
@@ -8301,6 +8314,10 @@ __webpack_require__.dn(conf_panel);
         }
     })
 
+    external_jQuery_default()(container).on('change.pizydsRain', "#pizyds_rain_order_switch", function(){
+        order_config.enabled = this.checked;
+    })
+
     external_jQuery_default()(container).on('click.pizydsRain', "#pizyds_rain_answer_font_size_default", function(){
         external_jQuery_default()("#pizyds_rain_answer_font_size_range")
           .prop("value", ans_config.$fontSize)
@@ -8325,21 +8342,714 @@ function formatDate(date){
 	return [yyyy, MM, dd].join('-')
 }
 
+;// ./src/libs/page_adapter.js
+// 新版只操作用户已经打开的同源报告，不依赖 Vue 私有状态或站点 API。
+const REPORT_PATH = /^\/v2\/web\/student-lesson-report\/[^/]+\/[^/]+\/[^/]+\/?$/;
+const DETAIL = '.stu-problem-detail-wrap-pc';
+const ROWS = '.quiz-table .list-content > .list-item .item-info';
+const TABS = '.left-panel-tab-title > .box-start > .tab-item';
+const FILTERS = '.left-panel-tab-content .tab-wrap > .tab-item';
+
+function nodeText(node){
+    return node ? node.textContent.trim() : '';
+}
+
+function reportContext(doc = document){
+    if (!REPORT_PATH.test(doc.location.pathname)) return null;
+    var header = doc.querySelector('.lesson-header');
+    var frame = doc.querySelector('iframe.lesson-report-mobile');
+    if (!header || !frame) return null;
+    return { header, frame, document: doc, identity: doc.location.pathname,
+        filename: (nodeText(doc.querySelector('.lesson-title')) || '雨课堂课件') + '.pdf' };
+}
+
+function imageKey(value, base){
+    var url = new URL(value, base);
+    url.searchParams.delete('e');
+    url.searchParams.delete('token');
+    url.hash = '';
+    return url.href;
+}
+
+function slideDedupKey(value, base){
+    var raw = String(value || '');
+    if (raw.startsWith('data:') || raw.startsWith('blob:')) return raw;
+    try {
+        var url = new URL(raw, base);
+        if (url.protocol !== 'http:' && url.protocol !== 'https:') return url.href;
+        var rawQuery = url.search.startsWith('?') ? url.search.slice(1) : url.search;
+        if (!rawQuery) return url.origin + url.pathname;
+        var kept = rawQuery.split('&').filter(Boolean).filter(part => {
+            var eq = part.indexOf('=');
+            var rawKey = eq >= 0 ? part.slice(0, eq) : part;
+            var lk = rawKey.toLowerCase();
+            return !(
+                lk === 'e' || lk === 'token' || lk === 'expires' || lk === 'signature' || lk === 'ossaccesskeyid' ||
+                lk === 'x-oss-process' || lk === 'imageprocess' || lk === 'thumbnail' ||
+                lk.startsWith('imageview2') || lk.startsWith('imagemogr2')
+            );
+        });
+        return url.origin + url.pathname + (kept.length ? '?' + kept.join('&') : '');
+    } catch (err) {
+        try {
+            return imageKey(raw, base);
+        } catch (err2) {
+            return raw;
+        }
+    }
+}
+
+function parsePageNumber(text){
+    if (!text) return null;
+    var trimmed = String(text).trim();
+    var m = /^(?:P\s*(\d+)|第\s*(\d+)\s*页)$/i.exec(trimmed);
+    if (!m) return null;
+    var n = Number(m[1] || m[2]);
+    return Number.isFinite(n) && n >= 1 && n <= 9999 ? n : null;
+}
+
+function extractPageNumberFromText(text){
+    if (!text) return null;
+    var strict = parsePageNumber(text);
+    if (strict !== null) return strict;
+    var trimmed = String(text).trim();
+    if (!trimmed || trimmed.length > 40) return null;
+    var m = /(?:^|[\s·|/:：\-—(（\[【])P\s*(\d+)(?=$|[\s·|/:：\-—)）\]】])/i.exec(trimmed) ||
+        /第\s*(\d+)\s*页/.exec(trimmed);
+    if (!m) return null;
+    var n = Number(m[1]);
+    return Number.isFinite(n) && n >= 1 && n <= 9999 ? n : null;
+}
+
+function extractReportSlideMeta(node){
+    if (!node) return { label: '', pageNum: null };
+    var directSpans = Array.from(node.querySelectorAll('.slide-desc > span'));
+    var nestedSpans = Array.from(node.querySelectorAll('.slide-desc span'));
+    var allSpans = directSpans.concat(nestedSpans.filter(el => !directSpans.includes(el)));
+    for (var span of allSpans) {
+        var txt = nodeText(span);
+        var p = parsePageNumber(txt);
+        if (p !== null) return { label: txt, pageNum: p };
+    }
+    var descEl = node.querySelector('.slide-desc');
+    var descText = nodeText(descEl);
+    var descNum = extractPageNumberFromText(descText);
+    if (descNum !== null) return { label: descText, pageNum: descNum };
+
+    var leafEls = Array.from(node.querySelectorAll('span, p, div, em, b, small'));
+    for (var el of leafEls) {
+        if (el.children && el.children.length > 0) continue;
+        var leafTxt = nodeText(el);
+        if (!leafTxt || leafTxt.length > 16) continue;
+        var leafNum = parsePageNumber(leafTxt);
+        if (leafNum !== null) return { label: leafTxt, pageNum: leafNum };
+    }
+    return { label: nodeText(node.querySelector('.slide-desc > span')) || descText, pageNum: null };
+}
+
+function extractGenericSlidePageNum(el){
+    if (!el || !el.querySelectorAll) return null;
+    var priorityNodes = Array.from(el.querySelectorAll('.slide-desc > span, .slide-desc, [class*="page"], [class*="num"], [class*="index"]'));
+    for (var node of priorityNodes) {
+        var txt = (node.textContent || '').trim();
+        var num = parsePageNumber(txt);
+        if (num !== null) return num;
+        var extra = extractPageNumberFromText(txt);
+        if (extra !== null) return extra;
+    }
+    var leafEls = Array.from(el.querySelectorAll('span, p, div, em, b, small'));
+    for (var leaf of leafEls) {
+        if (leaf.children && leaf.children.length > 0) continue;
+        var leafTxt = (leaf.textContent || '').trim();
+        if (!leafTxt || leafTxt.length > 16) continue;
+        var leafNum = parsePageNumber(leafTxt);
+        if (leafNum !== null) return leafNum;
+    }
+    return null;
+}
+
+function organizeSlides(items, { sortByPageNumber = true, allowMultiDeckSplit = true } = {}){
+    var list = Array.isArray(items) ? items : [];
+    var rawCount = list.length;
+    if (!sortByPageNumber || rawCount <= 1) {
+        return {
+            slides: list.slice(),
+            rawCount,
+            dedupCount: 0,
+            reordered: false,
+            sortedByPage: false
+        };
+    }
+
+    var getKey = item => (item && (item.dedupKey || item.key || item.primaryUrl || item.url)) || '';
+    var getPageNum = item => (item && typeof item.pageNum === 'number' && Number.isFinite(item.pageNum)) ? item.pageNum : null;
+
+    var preDedup = [];
+    var seenKeyPage = new Set();
+    var seenUnlabeledByKey = new Map();
+    var labeledKeys = new Set();
+
+    for (var i = 0; i < list.length; i++) {
+        var item = list[i];
+        var key = getKey(item);
+        var pageNum = getPageNum(item);
+        if (key) {
+            if (pageNum !== null) {
+                var kp = `${key}\0${pageNum}`;
+                if (seenKeyPage.has(kp)) continue;
+                if (seenUnlabeledByKey.has(key)) {
+                    var oldIdx = seenUnlabeledByKey.get(key);
+                    preDedup[oldIdx] = { item, key, pageNum, seq: preDedup[oldIdx].seq };
+                    seenUnlabeledByKey.delete(key);
+                    labeledKeys.add(key);
+                    seenKeyPage.add(kp);
+                    continue;
+                }
+                labeledKeys.add(key);
+                seenKeyPage.add(kp);
+            } else {
+                if (labeledKeys.has(key) || seenUnlabeledByKey.has(key)) continue;
+                seenUnlabeledByKey.set(key, preDedup.length);
+            }
+        }
+        preDedup.push({ item, key, pageNum, seq: i });
+    }
+
+    var labeledCount = preDedup.filter(x => x.pageNum !== null).length;
+    var canSortByPage = labeledCount >= 2 && labeledCount >= Math.ceil(preDedup.length * 0.5);
+    if (!canSortByPage) {
+        return {
+            slides: preDedup.map(x => x.item),
+            rawCount,
+            dedupCount: rawCount - preDedup.length,
+            reordered: false,
+            sortedByPage: false
+        };
+    }
+
+    var segments = [];
+    if (allowMultiDeckSplit) {
+        var currentSeg = [];
+        var prefixPages = new Set();
+        var WINDOW = 5;
+        for (var idx = 0; idx < preDedup.length; idx++) {
+            var cur = preDedup[idx];
+            if (cur.pageNum !== null && prefixPages.has(cur.pageNum) && currentSeg.length > 0) {
+                var collidingInWindow = new Set();
+                var checkedLabeled = 0;
+                for (var j = idx; j < preDedup.length && checkedLabeled < WINDOW; j++) {
+                    var cand = preDedup[j];
+                    if (cand.pageNum !== null) {
+                        checkedLabeled++;
+                        if (prefixPages.has(cand.pageNum)) {
+                            collidingInWindow.add(cand.pageNum);
+                        }
+                    }
+                }
+                if (collidingInWindow.size >= 2) {
+                    segments.push(currentSeg);
+                    currentSeg = [];
+                    prefixPages = new Set();
+                }
+            }
+            currentSeg.push(cur);
+            if (cur.pageNum !== null) {
+                prefixPages.add(cur.pageNum);
+            }
+        }
+        if (currentSeg.length > 0) {
+            segments.push(currentSeg);
+        }
+    } else {
+        segments.push(preDedup);
+    }
+
+    var finalWrapped = [];
+    for (var seg of segments) {
+        var segSeen = new Set();
+        var segUnlabeledSeen = new Set();
+        var segLabeledSeenKeys = new Set();
+        var labeled = [];
+        var unlabeled = [];
+        for (var entry of seg) {
+            if (entry.key) {
+                if (entry.pageNum !== null) {
+                    var skp = `${entry.key}\0${entry.pageNum}`;
+                    if (segSeen.has(skp)) continue;
+                    segSeen.add(skp);
+                    segLabeledSeenKeys.add(entry.key);
+                } else {
+                    if (segLabeledSeenKeys.has(entry.key) || segUnlabeledSeen.has(entry.key)) continue;
+                    segUnlabeledSeen.add(entry.key);
+                }
+            }
+            if (entry.pageNum !== null) labeled.push(entry);
+            else unlabeled.push(entry);
+        }
+        labeled.sort((a, b) => (a.pageNum - b.pageNum) || (a.seq - b.seq));
+        finalWrapped.push(...labeled, ...unlabeled);
+    }
+
+    var reordered = false;
+    for (var m = 1; m < finalWrapped.length; m++) {
+        if (finalWrapped[m].seq < finalWrapped[m - 1].seq) {
+            reordered = true;
+            break;
+        }
+    }
+
+    return {
+        slides: finalWrapped.map(x => x.item),
+        rawCount,
+        dedupCount: rawCount - finalWrapped.length,
+        reordered,
+        sortedByPage: true
+    };
+}
+
+function reportSlides(doc){
+    var nodes = Array.from(doc.querySelectorAll('.slide-detail-wrap .slide-list > .slide-item'));
+    if (!nodes.length) throw new Error('没有提取到完整课件，请等待课件加载后重试');
+    return nodes.map((node, index) => {
+        var img = node.querySelector('.slide-img img');
+        var value = img && (img.getAttribute('data-src') || img.getAttribute('src'));
+        if (!value || value.startsWith('data:')) throw new Error(`第 ${index + 1} 页缺少真实图片地址`);
+        var url = new URL(value, doc.baseURI).href;
+        if (!/^https?:/.test(url)) throw new Error(`第 ${index + 1} 页图片地址无效`);
+        var meta = extractReportSlideMeta(node);
+        return { index, url, key: imageKey(url), dedupKey: slideDedupKey(url), label: meta.label, pageNum: meta.pageNum };
+    });
+}
+
+function coursewareFilenames(groups){
+    var used = new Set();
+    return groups.map(group => {
+        var base = group.title.replace(/[<>:"/\\|?*\x00-\x1f]/g, '_').replace(/[. ]+$/g, '').slice(0, 160) || '雨课堂课件';
+        if (/^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(base)) base = '_' + base;
+        var name = base, suffix = 2;
+        while (used.has(name.toLowerCase())) name = `${base} (${suffix++})`;
+        used.add(name.toLowerCase());
+        return { ...group, filename: name + '.pdf' };
+    });
+}
+
+/** 打印菜单封面是分组起点，支持按课件原页码重排去重与多课件划分容错。 */
+function reportCoursewares(doc, slides, fallbackTitle, { sortByPageNumber = true } = {}){
+    if (!slides.length) {
+        throw new Error('没有提取到完整课件，请等待课件加载后重试');
+    }
+    var buildGroup = (title, coverKey, rawSlides, allowMultiDeckSplit) => {
+        var organized = organizeSlides(rawSlides, { sortByPageNumber, allowMultiDeckSplit });
+        return {
+            title,
+            coverKey,
+            startIndex: rawSlides.length ? rawSlides[0].index : 0,
+            pageCount: organized.slides.length,
+            rawCount: organized.rawCount,
+            dedupCount: organized.dedupCount,
+            reordered: organized.reordered,
+            sortedByPage: organized.sortedByPage,
+            slideIndices: organized.slides.map(s => s.index)
+        };
+    };
+    var singleFallback = () => coursewareFilenames([
+        buildGroup(fallbackTitle || '雨课堂课件', slides[0].key, slides, true)
+    ]);
+
+    var menu = Array.from(doc.querySelectorAll('.print-btn .ppt-list-item'));
+    if (!menu.length) {
+        return singleFallback();
+    }
+
+    var menuEntries = [];
+    var seenCoverKeys = new Set();
+    var seenCoverDedupKeys = new Set();
+    var hasDuplicateCover = false;
+    for (var item of menu) {
+        var title = nodeText(item.querySelector('.ppt-title')) || fallbackTitle || '雨课堂课件';
+        var img = item.querySelector('.ppt-cover img');
+        var value = img && (img.getAttribute('data-src') || img.getAttribute('src'));
+        var coverKey = '';
+        var coverDedupKey = '';
+        if (value) {
+            coverKey = imageKey(value, doc.baseURI);
+            coverDedupKey = slideDedupKey(value, doc.baseURI);
+            if ((coverKey && seenCoverKeys.has(coverKey)) || (coverDedupKey && seenCoverDedupKeys.has(coverDedupKey))) {
+                hasDuplicateCover = true;
+            }
+            if (coverKey) seenCoverKeys.add(coverKey);
+            if (coverDedupKey) seenCoverDedupKeys.add(coverDedupKey);
+        }
+        menuEntries.push({ title, coverKey, coverDedupKey });
+    }
+
+    if (menuEntries.length === 1) {
+        var only = menuEntries[0];
+        return coursewareFilenames([
+            buildGroup(only.title, only.coverKey || slides[0].key, slides, false)
+        ]);
+    }
+
+    if (hasDuplicateCover) {
+        return singleFallback();
+    }
+
+    var matchedEntries = menuEntries.filter(entry =>
+        (entry.coverKey || entry.coverDedupKey) &&
+        slides.some(slide =>
+            (entry.coverKey && slide.key === entry.coverKey) ||
+            (entry.coverDedupKey && slide.dedupKey === entry.coverDedupKey)
+        )
+    );
+
+    if (matchedEntries.length < 2) {
+        return singleFallback();
+    }
+
+    var coverToGroup = new Map();
+    matchedEntries.forEach((entry, gIdx) => {
+        if (entry.coverKey) coverToGroup.set(entry.coverKey, gIdx);
+        if (entry.coverDedupKey) coverToGroup.set(entry.coverDedupKey, gIdx);
+    });
+
+    var buckets = matchedEntries.map(() => []);
+    var firstCover = slides.find(s => coverToGroup.has(s.key) || (s.dedupKey && coverToGroup.has(s.dedupKey)));
+    var currentGroup = firstCover
+        ? (coverToGroup.has(firstCover.key) ? coverToGroup.get(firstCover.key) : coverToGroup.get(firstCover.dedupKey))
+        : 0;
+    for (var slide of slides) {
+        if (coverToGroup.has(slide.key)) {
+            currentGroup = coverToGroup.get(slide.key);
+        } else if (slide.dedupKey && coverToGroup.has(slide.dedupKey)) {
+            currentGroup = coverToGroup.get(slide.dedupKey);
+        }
+        buckets[currentGroup].push(slide);
+    }
+
+    var allowMultiDeckSplit = matchedEntries.length < menuEntries.length;
+    var validGroups = [];
+    matchedEntries.forEach((entry, gIdx) => {
+        var bucket = buckets[gIdx];
+        if (bucket.length > 0) {
+            validGroups.push(buildGroup(entry.title, entry.coverKey || bucket[0].key, bucket, allowMultiDeckSplit));
+        }
+    });
+
+    return validGroups.length ? coursewareFilenames(validGroups) : singleFallback();
+}
+
+function coursewareSignature(result){
+    return JSON.stringify([result.coursewares, result.slides.map(slide => slide.key)]);
+}
+
+function coursewareContent(result, group){
+    var selectedSlides = Array.isArray(group.slideIndices)
+        ? group.slideIndices.map(idx => result.slides[idx]).filter(Boolean)
+        : result.slides.slice(group.startIndex, group.startIndex + group.pageCount);
+
+    var answerBySlideIndex = new Map();
+    var answerByKey = new Map();
+    for (var answer of (result.answers || [])) {
+        if (!answerBySlideIndex.has(answer.index)) {
+            answerBySlideIndex.set(answer.index, answer);
+        }
+        var origSlide = result.slides[answer.index];
+        if (origSlide && origSlide.key && !answerByKey.has(origSlide.key)) {
+            answerByKey.set(origSlide.key, answer);
+        }
+    }
+
+    var remappedAnswers = [];
+    selectedSlides.forEach((slide, newIdx) => {
+        var matched = answerBySlideIndex.get(slide.index) || (slide.key && answerByKey.get(slide.key));
+        if (matched) {
+            remappedAnswers.push({ ...matched, index: newIdx });
+        }
+    });
+
+    return {
+        filename: group.filename,
+        slides: selectedSlides,
+        answers: remappedAnswers
+    };
+}
+
+function textTab(doc, selector, text){
+    return Array.from(doc.querySelectorAll(selector)).find(el => el.textContent.trim() === text);
+}
+
+function activeText(doc, selector){
+    return nodeText(doc.querySelector(selector + '.active'));
+}
+
+function filtersFor(tab){
+    var content = tab === '课件' ? '.slide-detail-wrap' : '.courseware-cmp-wrap';
+    return `.left-panel-tab-content ${content} .tab-wrap > .tab-item`;
+}
+
+function detailImage(doc){
+    var img = doc.querySelector(`${DETAIL} .answer-box img.slide-img`);
+    var value = img && (img.getAttribute('data-src') || img.getAttribute('src'));
+    return value ? imageKey(value, doc.baseURI) : null;
+}
+
+function matchAnswer(slides, answers, key, ans){
+    var targets = slides.filter(slide => slide.key === key);
+    if (!targets.length) throw new Error('习题图片无法关联到课件，已停止附答案');
+    for (let slide of targets){
+        let old = answers.find(answer => answer.index === slide.index);
+        if (old && old.ans !== ans) throw new Error(`第 ${slide.index + 1} 页出现冲突答案`);
+        if (!old) answers.push({ index: slide.index, ans });
+    }
+}
+
+/** UI 切换均串行等待；取消只终止采集，finally 仍恢复同一报告的视图。 */
+async function collectReport(context, { withAnswers, withCoursewares = false, sortByPageNumber = true, signal, progress = () => {}, timeout = 15000 } = {}){
+    var doc;
+    try { doc = context.frame.contentDocument; } catch (err) { /* 下面统一提示 */ }
+    if (!doc || !doc.querySelector('#content-page-wrap')) throw new Error('课件尚未加载或 iframe 不可访问，请稍后重试');
+    var sameReport = () => context.frame.isConnected && context.document.location.pathname === context.identity &&
+        context.frame.contentDocument === doc;
+    var check = (restoring = false) => {
+        if (!sameReport()) throw new Error('报告已切换，已取消下载');
+        if (!restoring && signal && signal.aborted) throw new Error('已取消下载');
+    };
+    var wait = async (predicate, message, restoring = false, maxWait = timeout) => {
+        var start = Date.now();
+        while (Date.now() - start < maxWait){
+            check(restoring);
+            var result = predicate();
+            if (result) return result;
+            await new Promise(resolve => setTimeout(resolve, 100));
+        }
+        throw new Error(message);
+    };
+    var closeDetail = async restoring => {
+        check(restoring);
+        if (!doc.querySelector(DETAIL)) return;
+        var close = doc.querySelector('.close-change-left');
+        if (!close) throw new Error('找不到习题详情返回按钮');
+        close.click();
+        await wait(() => !doc.querySelector(DETAIL), '关闭习题详情超时', restoring);
+    };
+    var openDetail = async (index, restoring = false) => {
+        check(restoring);
+        await closeDetail(restoring);
+        var row = doc.querySelectorAll(ROWS)[index];
+        if (!row) throw new Error('习题列表发生变化，请重试');
+        row.click();
+        // 必须等待一次关闭→重新出现，不能沿用上一题的答案节点。
+        await wait(() => detailImage(doc), `第 ${index + 1} 道习题加载超时`, restoring);
+    };
+    var select = async (selector, text, restoring = false) => {
+        check(restoring);
+        if (!text) return;
+        // 页签选中状态先更新，内部组件可能还在异步挂载。
+        var tab = await wait(() => textTab(doc, selector, text), `等待“${text}”标签加载超时`, restoring);
+        if (!tab.classList.contains('active')) tab.click();
+        await wait(() => {
+            var current = textTab(doc, selector, text);
+            return current && current.classList.contains('active');
+        }, `切换“${text}”超时`, restoring);
+    };
+    var printOpen = () => !!doc.querySelector('.print-btn .ppt-list');
+    var setPrintOpen = async (open, restoring = false, maxWait = timeout) => {
+        check(restoring);
+        if (printOpen() === open) return;
+        var trigger = doc.querySelector('.print-btn > span');
+        // 没有下拉箭头时单击会直接打印，不能用来探测分组。
+        if (!trigger || !trigger.querySelector('.icon-jiantoudan-xiangxia,.icon-jiantoudan-xiangshang')) {
+            throw new Error('无法可靠识别课件划分：打印菜单开关不可用');
+        }
+        trigger.click();
+        await wait(() => printOpen() === open, '等待打印课件菜单超时', restoring, maxWait);
+    };
+    var original = { tab: activeText(doc, TABS), filter: activeText(doc, FILTERS), detail: detailImage(doc), printOpen: printOpen(),
+        scroll: Array.from(doc.querySelectorAll('*')).filter(el => el.scrollTop || el.scrollLeft)
+            .map(el => ({ el, top: el.scrollTop, left: el.scrollLeft, className: el.className })) };
+    var previousRow = -1;
+    var touchedDetails = false;
+    var touchedPrintMenu = false;
+    var failure;
+    try {
+        progress('整理课件…');
+        await select(TABS, '课件');
+        await select(filtersFor('课件'), '全部');
+        var last = '', stableAt = Date.now();
+        await wait(() => {
+            var images = Array.from(doc.querySelectorAll('.slide-detail-wrap .slide-list > .slide-item .slide-img img'));
+            var signature = images.map(img => img.getAttribute('data-src') || img.getAttribute('src')).join('|');
+            if (signature !== last){ last = signature; stableAt = Date.now(); }
+            return images.length && Date.now() - stableAt >= 500;
+        }, '完整课件加载超时');
+        var slides = reportSlides(doc);
+        var coursewares;
+        if (withCoursewares){
+            var printTimeout = Math.min(timeout, 2500);
+            try {
+                var print = await wait(() => doc.querySelector('.print-btn'), '等待打印课件按钮超时', false, printTimeout);
+                if (print.querySelector('.icon-jiantoudan-xiangxia,.icon-jiantoudan-xiangshang')){
+                    touchedPrintMenu = true;
+                    await setPrintOpen(true, false, printTimeout);
+                    var menuLast = '', menuStableAt = Date.now();
+                    await wait(() => {
+                        var items = Array.from(doc.querySelectorAll('.print-btn .ppt-list-item'));
+                        var sig = items.map(el => {
+                            var t = nodeText(el.querySelector('.ppt-title'));
+                            var img = el.querySelector('.ppt-cover img');
+                            var v = img ? (img.getAttribute('data-src') || img.getAttribute('src') || '') : '';
+                            return `${t}\0${v}`;
+                        }).join('|');
+                        if (sig !== menuLast){ menuLast = sig; menuStableAt = Date.now(); }
+                        return items.length > 0 && Date.now() - menuStableAt >= 300;
+                    }, '打印课件列表加载超时', false, printTimeout);
+                }
+            } catch (err) {
+                check();
+            }
+            coursewares = reportCoursewares(doc, slides, context.filename.replace(/\.pdf$/i, ''), { sortByPageNumber });
+            if (touchedPrintMenu && !original.printOpen) {
+                try { await setPrintOpen(false, false, printTimeout); } catch (err) { check(); }
+            }
+        }
+        var answers = [];
+        if (withAnswers){
+            await wait(() => {
+                var heading = Array.from(doc.querySelectorAll('.container-header'))
+                    .find(node => nodeText(node).startsWith('课堂习题'));
+                var count = heading && nodeText(heading).match(/[（(]\s*(\d+)\s*[）)]/);
+                var rows = doc.querySelectorAll(ROWS);
+                if (count) return rows.length === Number(count[1]);
+                // 无习题的报告不渲染习题区；等待已完成的个人统计/心得区作为就绪标记。
+                return !heading && !rows.length && doc.querySelector('.stats-cmp-wrap .info-stats') &&
+                    nodeText(doc.querySelector('.stats-cmp-wrap')).includes('学习心得');
+            }, '习题总览未完整加载，请稍后重试');
+            var rows = Array.from(doc.querySelectorAll(ROWS));
+            for (let i = 0; i < rows.length; i++){
+                check();
+                progress(`收集答案(${i + 1}/${rows.length})`);
+                touchedDetails = true;
+                await openDetail(i);
+                var answerSignature = '', answerAt = Date.now();
+                var answer = await wait(() => {
+                    var result = doc.querySelector(`${DETAIL} .result-box`);
+                    var ans = result && result.textContent.includes('正确答案') && nodeText(result.querySelector('.res-text'));
+                    var key = detailImage(doc);
+                    var signature = JSON.stringify([key, ans]);
+                    if (signature !== answerSignature){ answerSignature = signature; answerAt = Date.now(); }
+                    return key && ans && Date.now() - answerAt >= 200 ? { key, ans } : null;
+                }, `第 ${i + 1} 道习题未提供正确答案或加载超时，可关闭“课件附答案”后重试`);
+                if (answer.key === original.detail) previousRow = i;
+                matchAnswer(slides, answers, answer.key, answer.ans);
+            }
+        }
+        return { filename: context.filename, slides, answers, coursewares };
+    } catch (err) {
+        failure = err;
+        throw err;
+    } finally {
+        if (sameReport()){
+            var restoreErrors = [];
+            try {
+                if (touchedDetails){
+                    await closeDetail(true);
+                    if (original.detail){
+                        // 从已展开的详情启动且尚未遍历到该题时，也恢复它。
+                        if (previousRow < 0){
+                            for (let i = 0; i < doc.querySelectorAll(ROWS).length; i++){
+                                await openDetail(i, true);
+                                if (detailImage(doc) === original.detail){ previousRow = i; break; }
+                            }
+                        }
+                        if (previousRow < 0) throw new Error('无法恢复原习题详情');
+                        await openDetail(previousRow, true);
+                    }
+                }
+            } catch (err) {
+                restoreErrors.push(err.message);
+            }
+            try {
+                await select(TABS, original.tab, true);
+                await select(filtersFor(original.tab), original.filter, true);
+                if (touchedPrintMenu) {
+                    await setPrintOpen(original.printOpen, true);
+                    await new Promise(resolve => setTimeout(resolve, 150));
+                    check(true);
+                    if (printOpen() !== original.printOpen) {
+                        await setPrintOpen(original.printOpen, true);
+                        await new Promise(resolve => setTimeout(resolve, 150));
+                        check(true);
+                        if (printOpen() !== original.printOpen) {
+                            throw new Error('无法恢复打印课件菜单状态');
+                        }
+                    }
+                }
+                for (let saved of original.scroll){
+                    let el = saved.el.isConnected ? saved.el : Array.from(doc.querySelectorAll('[class]'))
+                        .find(node => node.className === saved.className);
+                    if (el){ el.scrollTop = saved.top; el.scrollLeft = saved.left; }
+                }
+            } catch (err) {
+                restoreErrors.push(err.message);
+            }
+            if (restoreErrors.length){
+                var message = `视图恢复失败：${restoreErrors.join('；')}`;
+                if (failure) failure.message += `；${message}`;
+                else throw new Error(message);
+            }
+        }
+    }
+}
+
 ;// ./src/libs/get_url_slides.js
+
+
+
 /**
  * PPT图片链接提取
  * @param {HTMLElement} el_dialog 整体 dialog DOM 对象
+ * @param {Object} options
  * @return {Array} 链接列表
  */
-function get_url_slides(el_dialog){
+function get_url_slides(el_dialog, { sortByPageNumber = order_config.enabled } = {}){
     try{
         var el_swiper = el_dialog.getElementsByClassName("pptSwiper")[0];
         var el_slides = el_swiper.getElementsByClassName("swiper-slide");
-        var url_slides = new Array(el_slides.length);
+        var baseURI = (el_dialog.ownerDocument && el_dialog.ownerDocument.baseURI) || document.baseURI;
+        var items = [];
         for (let i = 0; i < el_slides.length; i++){
-            url_slides[i] = el_slides[i].getElementsByTagName("img")[0].src;
+            let img = el_slides[i].getElementsByTagName("img")[0];
+            if (!img || !img.src) continue;
+            let url = img.src;
+            items.push({
+                url,
+                key: imageKey(url, baseURI),
+                dedupKey: slideDedupKey(url, baseURI),
+                pageNum: extractGenericSlidePageNum(el_slides[i])
+            });
         }
-        console.groupCollapsed(`雨课堂课件PDF下载工具：提取到 ${url_slides.length} 页 PPT`);
+        if (items.length > 0 && items.every(item => item.pageNum === null)) {
+            var thumbSelectors = ['.ppt_thumb > *', '.thumb_list > *', '.slide-list > .slide-item'];
+            for (var sel of thumbSelectors) {
+                var thumbs = Array.from(el_dialog.querySelectorAll(sel));
+                if (thumbs.length === el_slides.length && thumbs.length === items.length) {
+                    var thumbNums = thumbs.map(t => extractGenericSlidePageNum(t));
+                    if (thumbNums.some(n => n !== null)) {
+                        for (let i = 0; i < items.length; i++) {
+                            items[i].pageNum = thumbNums[i];
+                        }
+                        break;
+                    }
+                }
+            }
+        }
+        var organized = organizeSlides(items, { sortByPageNumber, allowMultiDeckSplit: true });
+        var url_slides = organized.slides.map(item => item.url);
+        var noteParts = [];
+        if (organized.sortedByPage && organized.reordered) noteParts.push('已按原页码重排');
+        if (organized.dedupCount > 0) noteParts.push(`去重 ${organized.dedupCount} 页`);
+        var note = noteParts.length ? `（${noteParts.join('，')}）` : '';
+        console.groupCollapsed(`雨课堂课件PDF下载工具：提取到 ${url_slides.length} 页 PPT${note}`);
         console.table(url_slides);
         console.groupEnd();
         return url_slides;
@@ -8347,6 +9057,7 @@ function get_url_slides(el_dialog){
         return new Array();
     }
 }
+
 ;// ./src/libs/image_process.js
 __webpack_require__.dn(image_process);
 
@@ -8572,300 +9283,6 @@ async function render(index, { el_ppts, processStatus }){
     console.log(`雨课堂课件PDF下载工具：完成转换`);
     return RGBAData_ppts;
 }
-;// ./src/libs/page_adapter.js
-// 新版只操作用户已经打开的同源报告，不依赖 Vue 私有状态或站点 API。
-const REPORT_PATH = /^\/v2\/web\/student-lesson-report\/[^/]+\/[^/]+\/[^/]+\/?$/;
-const DETAIL = '.stu-problem-detail-wrap-pc';
-const ROWS = '.quiz-table .list-content > .list-item .item-info';
-const TABS = '.left-panel-tab-title > .box-start > .tab-item';
-const FILTERS = '.left-panel-tab-content .tab-wrap > .tab-item';
-
-function nodeText(node){
-    return node ? node.textContent.trim() : '';
-}
-
-function reportContext(doc = document){
-    if (!REPORT_PATH.test(doc.location.pathname)) return null;
-    var header = doc.querySelector('.lesson-header');
-    var frame = doc.querySelector('iframe.lesson-report-mobile');
-    if (!header || !frame) return null;
-    return { header, frame, document: doc, identity: doc.location.pathname,
-        filename: (nodeText(doc.querySelector('.lesson-title')) || '雨课堂课件') + '.pdf' };
-}
-
-function imageKey(value, base){
-    var url = new URL(value, base);
-    url.searchParams.delete('e');
-    url.searchParams.delete('token');
-    url.hash = '';
-    return url.href;
-}
-
-function reportSlides(doc){
-    var nodes = Array.from(doc.querySelectorAll('.slide-detail-wrap .slide-list > .slide-item'));
-    if (!nodes.length) throw new Error('没有提取到完整课件，请等待课件加载后重试');
-    return nodes.map((node, index) => {
-        var img = node.querySelector('.slide-img img');
-        var value = img && (img.getAttribute('data-src') || img.getAttribute('src'));
-        if (!value || value.startsWith('data:')) throw new Error(`第 ${index + 1} 页缺少真实图片地址`);
-        var url = new URL(value, doc.baseURI).href;
-        if (!/^https?:/.test(url)) throw new Error(`第 ${index + 1} 页图片地址无效`);
-        return { index, url, key: imageKey(url), label: nodeText(node.querySelector('.slide-desc > span')) };
-    });
-}
-
-function coursewareFilenames(groups){
-    var used = new Set();
-    return groups.map(group => {
-        var base = group.title.replace(/[<>:"/\\|?*\x00-\x1f]/g, '_').replace(/[. ]+$/g, '').slice(0, 160) || '雨课堂课件';
-        if (/^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(base)) base = '_' + base;
-        var name = base, suffix = 2;
-        while (used.has(name.toLowerCase())) name = `${base} (${suffix++})`;
-        used.add(name.toLowerCase());
-        return { ...group, filename: name + '.pdf' };
-    });
-}
-
-/** 打印菜单封面是分组起点，页码仅校验；不按文件名或 P1 猜测多个分组。 */
-function reportCoursewares(doc, slides, fallbackTitle){
-    var menu = Array.from(doc.querySelectorAll('.print-btn .ppt-list-item'));
-    var fail = () => { throw new Error('无法可靠识别课件划分，请等待打印课件菜单加载后重试'); };
-    if (!slides.length) return fail();
-    var groups;
-    if (menu.length){
-        groups = menu.map(item => {
-            var title = nodeText(item.querySelector('.ppt-title'));
-            var img = item.querySelector('.ppt-cover img');
-            var value = img && (img.getAttribute('data-src') || img.getAttribute('src'));
-            if (!title || !value) return fail();
-            var coverKey = imageKey(value, doc.baseURI);
-            var matches = slides.filter(slide => slide.key === coverKey);
-            if (matches.length !== 1) return fail();
-            return { title, coverKey, startIndex: matches[0].index };
-        });
-        if (groups[0].startIndex !== 0) return fail();
-    } else {
-        var print = doc.querySelector('.print-btn');
-        if (!print || print.querySelector('.icon-jiantoudan-xiangxia,.icon-jiantoudan-xiangshang')) return fail();
-        groups = [{ title: fallbackTitle || '雨课堂课件', coverKey: slides[0].key, startIndex: 0 }];
-    }
-    groups.forEach((group, i) => {
-        var end = i + 1 < groups.length ? groups[i + 1].startIndex : slides.length;
-        group.pageCount = end - group.startIndex;
-        if (group.pageCount <= 0) return fail();
-        for (let n = group.startIndex; n < end; n++){
-            if (slides[n].label !== `P${n - group.startIndex + 1}`) return fail();
-        }
-    });
-    return coursewareFilenames(groups);
-}
-
-function coursewareSignature(result){
-    return JSON.stringify([result.coursewares, result.slides.map(slide => slide.key)]);
-}
-
-function coursewareContent(result, group){
-    var end = group.startIndex + group.pageCount;
-    return { filename: group.filename, slides: result.slides.slice(group.startIndex, end),
-        answers: result.answers.filter(answer => answer.index >= group.startIndex && answer.index < end)
-            .map(answer => ({ ...answer, index: answer.index - group.startIndex })) };
-}
-
-function textTab(doc, selector, text){
-    return Array.from(doc.querySelectorAll(selector)).find(el => el.textContent.trim() === text);
-}
-
-function activeText(doc, selector){
-    return nodeText(doc.querySelector(selector + '.active'));
-}
-
-function filtersFor(tab){
-    var content = tab === '课件' ? '.slide-detail-wrap' : '.courseware-cmp-wrap';
-    return `.left-panel-tab-content ${content} .tab-wrap > .tab-item`;
-}
-
-function detailImage(doc){
-    var img = doc.querySelector(`${DETAIL} .answer-box img.slide-img`);
-    var value = img && (img.getAttribute('data-src') || img.getAttribute('src'));
-    return value ? imageKey(value, doc.baseURI) : null;
-}
-
-function matchAnswer(slides, answers, key, ans){
-    var targets = slides.filter(slide => slide.key === key);
-    if (!targets.length) throw new Error('习题图片无法关联到课件，已停止附答案');
-    for (let slide of targets){
-        let old = answers.find(answer => answer.index === slide.index);
-        if (old && old.ans !== ans) throw new Error(`第 ${slide.index + 1} 页出现冲突答案`);
-        if (!old) answers.push({ index: slide.index, ans });
-    }
-}
-
-/** UI 切换均串行等待；取消只终止采集，finally 仍恢复同一报告的视图。 */
-async function collectReport(context, { withAnswers, withCoursewares = false, signal, progress = () => {}, timeout = 15000 } = {}){
-    var doc;
-    try { doc = context.frame.contentDocument; } catch (err) { /* 下面统一提示 */ }
-    if (!doc || !doc.querySelector('#content-page-wrap')) throw new Error('课件尚未加载或 iframe 不可访问，请稍后重试');
-    var sameReport = () => context.frame.isConnected && context.document.location.pathname === context.identity &&
-        context.frame.contentDocument === doc;
-    var check = (restoring = false) => {
-        if (!sameReport()) throw new Error('报告已切换，已取消下载');
-        if (!restoring && signal && signal.aborted) throw new Error('已取消下载');
-    };
-    var wait = async (predicate, message, restoring = false) => {
-        var start = Date.now();
-        while (Date.now() - start < timeout){
-            check(restoring);
-            var result = predicate();
-            if (result) return result;
-            await new Promise(resolve => setTimeout(resolve, 100));
-        }
-        throw new Error(message);
-    };
-    var closeDetail = async restoring => {
-        check(restoring);
-        if (!doc.querySelector(DETAIL)) return;
-        var close = doc.querySelector('.close-change-left');
-        if (!close) throw new Error('找不到习题详情返回按钮');
-        close.click();
-        await wait(() => !doc.querySelector(DETAIL), '关闭习题详情超时', restoring);
-    };
-    var openDetail = async (index, restoring = false) => {
-        check(restoring);
-        await closeDetail(restoring);
-        var row = doc.querySelectorAll(ROWS)[index];
-        if (!row) throw new Error('习题列表发生变化，请重试');
-        row.click();
-        // 必须等待一次关闭→重新出现，不能沿用上一题的答案节点。
-        await wait(() => detailImage(doc), `第 ${index + 1} 道习题加载超时`, restoring);
-    };
-    var select = async (selector, text, restoring = false) => {
-        check(restoring);
-        if (!text) return;
-        // 页签选中状态先更新，内部组件可能还在异步挂载。
-        var tab = await wait(() => textTab(doc, selector, text), `等待“${text}”标签加载超时`, restoring);
-        if (!tab.classList.contains('active')) tab.click();
-        await wait(() => {
-            var current = textTab(doc, selector, text);
-            return current && current.classList.contains('active');
-        }, `切换“${text}”超时`, restoring);
-    };
-    var printOpen = () => !!doc.querySelector('.print-btn .ppt-list');
-    var setPrintOpen = async (open, restoring = false) => {
-        check(restoring);
-        if (printOpen() === open) return;
-        var trigger = doc.querySelector('.print-btn > span');
-        // 没有下拉箭头时单击会直接打印，不能用来探测分组。
-        if (!trigger || !trigger.querySelector('.icon-jiantoudan-xiangxia,.icon-jiantoudan-xiangshang')) {
-            throw new Error('无法可靠识别课件划分：打印菜单开关不可用');
-        }
-        trigger.click();
-        await wait(() => printOpen() === open, '等待打印课件菜单超时', restoring);
-    };
-    var original = { tab: activeText(doc, TABS), filter: activeText(doc, FILTERS), detail: detailImage(doc), printOpen: printOpen(),
-        scroll: Array.from(doc.querySelectorAll('*')).filter(el => el.scrollTop || el.scrollLeft)
-            .map(el => ({ el, top: el.scrollTop, left: el.scrollLeft, className: el.className })) };
-    var previousRow = -1;
-    var touchedDetails = false;
-    var failure;
-    try {
-        progress('整理课件…');
-        await select(TABS, '课件');
-        await select(filtersFor('课件'), '全部');
-        var last = '', stableAt = Date.now();
-        await wait(() => {
-            var images = Array.from(doc.querySelectorAll('.slide-detail-wrap .slide-list > .slide-item .slide-img img'));
-            var signature = images.map(img => img.getAttribute('data-src') || img.getAttribute('src')).join('|');
-            if (signature !== last){ last = signature; stableAt = Date.now(); }
-            return images.length && Date.now() - stableAt >= 500;
-        }, '完整课件加载超时');
-        var slides = reportSlides(doc);
-        var coursewares;
-        if (withCoursewares){
-            var print = await wait(() => doc.querySelector('.print-btn'), '等待打印课件按钮超时');
-            if (print.querySelector('.icon-jiantoudan-xiangxia,.icon-jiantoudan-xiangshang')){
-                await setPrintOpen(true);
-                await wait(() => doc.querySelector('.print-btn .ppt-list-item'), '打印课件列表加载超时');
-            }
-            coursewares = reportCoursewares(doc, slides, context.filename.replace(/\.pdf$/i, ''));
-            if (!original.printOpen) await setPrintOpen(false);
-        }
-        var answers = [];
-        if (withAnswers){
-            await wait(() => {
-                var heading = Array.from(doc.querySelectorAll('.container-header'))
-                    .find(node => nodeText(node).startsWith('课堂习题'));
-                var count = heading && nodeText(heading).match(/[（(]\s*(\d+)\s*[）)]/);
-                var rows = doc.querySelectorAll(ROWS);
-                if (count) return rows.length === Number(count[1]);
-                // 无习题的报告不渲染习题区；等待已完成的个人统计/心得区作为就绪标记。
-                return !heading && !rows.length && doc.querySelector('.stats-cmp-wrap .info-stats') &&
-                    nodeText(doc.querySelector('.stats-cmp-wrap')).includes('学习心得');
-            }, '习题总览未完整加载，请稍后重试');
-            var rows = Array.from(doc.querySelectorAll(ROWS));
-            for (let i = 0; i < rows.length; i++){
-                check();
-                progress(`收集答案(${i + 1}/${rows.length})`);
-                touchedDetails = true;
-                await openDetail(i);
-                var answerSignature = '', answerAt = Date.now();
-                var answer = await wait(() => {
-                    var result = doc.querySelector(`${DETAIL} .result-box`);
-                    var ans = result && result.textContent.includes('正确答案') && nodeText(result.querySelector('.res-text'));
-                    var key = detailImage(doc);
-                    var signature = JSON.stringify([key, ans]);
-                    if (signature !== answerSignature){ answerSignature = signature; answerAt = Date.now(); }
-                    return key && ans && Date.now() - answerAt >= 200 ? { key, ans } : null;
-                }, `第 ${i + 1} 道习题未提供正确答案或加载超时，可关闭“课件附答案”后重试`);
-                if (answer.key === original.detail) previousRow = i;
-                matchAnswer(slides, answers, answer.key, answer.ans);
-            }
-        }
-        return { filename: context.filename, slides, answers, coursewares };
-    } catch (err) {
-        failure = err;
-        throw err;
-    } finally {
-        if (sameReport()){
-            var restoreErrors = [];
-            try {
-                if (touchedDetails){
-                    await closeDetail(true);
-                    if (original.detail){
-                        // 从已展开的详情启动且尚未遍历到该题时，也恢复它。
-                        if (previousRow < 0){
-                            for (let i = 0; i < doc.querySelectorAll(ROWS).length; i++){
-                                await openDetail(i, true);
-                                if (detailImage(doc) === original.detail){ previousRow = i; break; }
-                            }
-                        }
-                        if (previousRow < 0) throw new Error('无法恢复原习题详情');
-                        await openDetail(previousRow, true);
-                    }
-                }
-            } catch (err) {
-                restoreErrors.push(err.message);
-            }
-            try {
-                await select(TABS, original.tab, true);
-                await select(filtersFor(original.tab), original.filter, true);
-                if (withCoursewares) await setPrintOpen(original.printOpen, true);
-                for (let saved of original.scroll){
-                    let el = saved.el.isConnected ? saved.el : Array.from(doc.querySelectorAll('[class]'))
-                        .find(node => node.className === saved.className);
-                    if (el){ el.scrollTop = saved.top; el.scrollLeft = saved.left; }
-                }
-            } catch (err) {
-                restoreErrors.push(err.message);
-            }
-            if (restoreErrors.length){
-                var message = `视图恢复失败：${restoreErrors.join('；')}`;
-                if (failure) failure.message += `；${message}`;
-                else throw new Error(message);
-            }
-        }
-    }
-}
-
 ;// ./src/libs/get_answers.js
 
 
@@ -8970,7 +9387,8 @@ var active_downloads = new WeakSet();
         type: 1,
         fun: async () => {
             if (active_downloads.has(el_dialog)) return;
-            var url_slides = get_url_slides(el_dialog);
+            var sortByPageNumber = order_config.enabled;
+            var url_slides = get_url_slides(el_dialog, { sortByPageNumber });
             if (url_slides.length > 0){
                 active_downloads.add(el_dialog);
                 var identity = location.href;
@@ -9162,7 +9580,14 @@ function startReportDownload(){
                 var row = document.createElement('div');
                 row.className = 'pizyds-courseware-item';
                 var label = document.createElement('span');
-                label.textContent = `${group.title}（${group.pageCount} 页）`;
+                var hints = [`${group.pageCount} 页`];
+                if (group.sortedByPage && (group.reordered || group.dedupCount > 0)) {
+                    if (group.reordered) hints.push('已按原页码重排');
+                    if (group.dedupCount > 0) hints.push(`去重 ${group.dedupCount} 页`);
+                } else if (group.dedupCount > 0) {
+                    hints.push(`去重 ${group.dedupCount} 页`);
+                }
+                label.textContent = `${group.title}（${hints.join('，')}）`;
                 var button = document.createElement('button');
                 button.type = 'button';
                 button.dataset.download = index;
@@ -9219,15 +9644,24 @@ function startReportDownload(){
             root.querySelectorAll('button').forEach(button => { button.disabled = true; });
             cancelButton.disabled = false;
             batchStatus.textContent = '';
-            var settings = { answerConfig: { ...ans_config, enabled: ans_config.enabled, fontSize: ans_config.fontSize }, checkActive };
+            var settings = {
+                answerConfig: { ...ans_config, enabled: ans_config.enabled, fontSize: ans_config.fontSize },
+                sortByPageNumber: order_config.enabled,
+                checkActive
+            };
             var failed = false;
             var completed = 0, selectedCount = 0, activeGroup;
             try {
                 checkActive();
                 current.filename = reportContext().filename;
                 refreshHeaderMessage(false);
-                var result = await collectReport(current, { withCoursewares: true,
-                    withAnswers: selection !== null && settings.answerConfig.enabled, signal: controller.signal, progress });
+                var result = await collectReport(current, {
+                    withCoursewares: true,
+                    withAnswers: selection !== null && settings.answerConfig.enabled,
+                    sortByPageNumber: settings.sortByPageNumber,
+                    signal: controller.signal,
+                    progress
+                });
                 checkActive();
                 overlay.remove();
                 if (selection === null){ catalog = result; showChooser(); return; }
@@ -9302,7 +9736,1310 @@ function startReportDownload(){
     update();
 }
 
+;// ./src/libs/fallback_exporter.js
+/* global jspdf, html2canvas */
+
+
+
+const WIDGET_ID = 'ykt-fallback-pdf-widget';
+const TOGGLE_BTN_ID = 'ykt-fallback-pdf-collapse';
+const ACTION_BTN_ID = 'ykt-fallback-pdf-btn';
+const STYLE_ID = 'ykt-fallback-pdf-style';
+
+const PRIMARY_SLIDE_SELECTORS = [
+    '.ppt-img img',
+    'img.ppt-img',
+    '.slide-img',
+    'img.slide-img',
+    '.ppt_img_box img',
+    '.swiper-slide img',
+    '[class*="ppt"] img',
+    '[class*="slide"] img',
+    '[class*="courseware"] img'
+].join(', ');
+
+function fallback_exporter_sleep(ms) {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function getJsPDFCtor() {
+    if (typeof jspdf !== 'undefined' && jspdf && jspdf.jsPDF) return jspdf.jsPDF;
+    if (window.jspdf && window.jspdf.jsPDF) return window.jspdf.jsPDF;
+    if (typeof window.jsPDF === 'function') return window.jsPDF;
+    return null;
+}
+
+function getAccessibleDocuments() {
+    const docs = [];
+    const visited = new Set();
+    function visit(doc) {
+        if (!doc || visited.has(doc)) return;
+        visited.add(doc);
+        docs.push(doc);
+        let frames = [];
+        try {
+            frames = Array.from(doc.querySelectorAll('iframe, frame'));
+        } catch (err) {
+            return;
+        }
+        for (const frame of frames) {
+            try {
+                if (frame.contentDocument) {
+                    visit(frame.contentDocument);
+                }
+            } catch (err) {
+                // Ignore cross-origin frames
+            }
+        }
+    }
+    visit(document);
+    return docs;
+}
+
+function getImageUrlFromElement(img, baseURI) {
+    if (!img) return '';
+    const candidates = [
+        img.getAttribute('data-src'),
+        img.dataset ? img.dataset.src : '',
+        img.getAttribute('data-original'),
+        img.getAttribute('data-url'),
+        img.currentSrc,
+        img.src
+    ];
+    for (const raw of candidates) {
+        if (!raw) continue;
+        const trimmed = raw.trim();
+        if (!trimmed || trimmed === 'about:blank' || trimmed.startsWith('javascript:')) continue;
+        if (trimmed.startsWith('data:image/svg+xml')) continue;
+        try {
+            if (trimmed.startsWith('data:') || trimmed.startsWith('blob:')) return trimmed;
+            return new URL(trimmed, baseURI || location.href).href;
+        } catch (err) {
+            continue;
+        }
+    }
+    return '';
+}
+
+function isInsideHtmlSlideAssetContainer(img) {
+    if (!img || !img.closest) return false;
+    if (img.closest('.courseware, [class*="courseware-html"], [class*="html-ppt"], [class*="ppt-html"]')) {
+        return true;
+    }
+    const slideBox = img.closest('.swiper-slide, .slide-item, .ppt-item, .ppt-page');
+    if (slideBox) {
+        const win = (slideBox.ownerDocument && slideBox.ownerDocument.defaultView) || window;
+        const visibleImgs = Array.from(slideBox.querySelectorAll('img')).filter((el) => {
+            const st = win.getComputedStyle(el);
+            return st.display !== 'none' && st.visibility !== 'hidden';
+        });
+        if (visibleImgs.length >= 3) {
+            return true;
+        }
+    }
+    return false;
+}
+
+function isDecorOrTinyImage(img, url, insideSlideSelector) {
+    if (isInsideHtmlSlideAssetContainer(img)) return true;
+
+    const rect = img.getBoundingClientRect();
+    const nw = img.naturalWidth || 0;
+    const nh = img.naturalHeight || 0;
+    const rw = rect.width || 0;
+    const rh = rect.height || 0;
+
+    const cls = `${img.className || ''} ${img.parentElement ? img.parentElement.className || '' : ''}`;
+    const meta = `${cls} ${img.alt || ''} ${url}`.toLowerCase();
+
+    if (/avatar|headimg|portrait|user[-_]?icon|favicon|qrcode|emoji|loading|spinner/.test(meta)) {
+        if (rw < 200 && nw < 240) return true;
+    }
+    if (/logo/.test(meta) && rw < 220 && nw < 240) {
+        return true;
+    }
+    if (img.closest && img.closest('header, nav, .el-header, .sidebar-logo, .user-info, .avatar')) {
+        if (!insideSlideSelector && nw < 360 && rw < 320) return true;
+    }
+
+    if (nw > 0 && nh > 0) {
+        const ratio = nw / nh;
+        if (ratio > 2.6 || ratio < 0.45) return true;
+        const hasThumbParam = /imageview2|imagemogr2|x-oss-process/i.test(url);
+        if (!hasThumbParam && nw < 220 && nh < 180) return true;
+    }
+
+    if (insideSlideSelector) {
+        if (nw > 0 && nh > 0 && nw < 80 && nh < 60 && rw < 80) return true;
+        if (nw === 0 && rw > 0 && rw < 60 && rh > 0 && rh < 45) return true;
+        return false;
+    }
+
+    const wideEnough = nw >= 320 || rw >= 280;
+    const tallEnough = nh >= 160 || rh >= 140;
+    return !(wideEnough && tallEnough);
+}
+
+/** 只从 dedupKey 剥离易变鉴权与缩略图参数，保留 primaryUrl/fallbackUrl 的鉴权参数。 */
+function parseImageUrlVariants(url) {
+    if (url.startsWith('data:') || url.startsWith('blob:')) {
+        return { dedupKey: url, primaryUrl: url, fallbackUrl: url, hasResizeParam: false };
+    }
+    try {
+        const u = new URL(url, location.href);
+        if (u.protocol !== 'http:' && u.protocol !== 'https:') {
+            return { dedupKey: u.href, primaryUrl: url, fallbackUrl: url, hasResizeParam: false };
+        }
+        const rawQuery = u.search.startsWith('?') ? u.search.slice(1) : u.search;
+        if (!rawQuery) {
+            const clean = u.origin + u.pathname;
+            return { dedupKey: clean, primaryUrl: url, fallbackUrl: url, hasResizeParam: false };
+        }
+
+        const parts = rawQuery.split('&').filter(Boolean);
+        const primaryParts = [];
+        const dedupParts = [];
+        let strippedResize = false;
+
+        for (const part of parts) {
+            const key = part.split('=')[0].toLowerCase();
+            const isResize = (
+                key === 'x-oss-process' ||
+                key === 'imageprocess' ||
+                key === 'thumbnail' ||
+                key.startsWith('imageview2') ||
+                key.startsWith('imagemogr2')
+            );
+            const isVolatileAuth = (
+                key === 'e' ||
+                key === 'token' ||
+                key === 'expires' ||
+                key === 'signature' ||
+                key === 'ossaccesskeyid'
+            );
+            if (isResize) {
+                strippedResize = true;
+            } else {
+                primaryParts.push(part);
+                if (!isVolatileAuth) {
+                    dedupParts.push(part);
+                }
+            }
+        }
+
+        const rebuiltPrimarySearch = primaryParts.length > 0 ? `?${primaryParts.join('&')}` : '';
+        const rebuiltDedupSearch = dedupParts.length > 0 ? `?${dedupParts.join('&')}` : '';
+        const dedupKey = `${u.origin}${u.pathname}${rebuiltDedupSearch}`;
+        const primaryUrl = strippedResize ? `${u.origin}${u.pathname}${rebuiltPrimarySearch}${u.hash}` : url;
+        return {
+            dedupKey,
+            primaryUrl,
+            fallbackUrl: url,
+            hasResizeParam: strippedResize
+        };
+    } catch (err) {
+        return { dedupKey: url, primaryUrl: url, fallbackUrl: url, hasResizeParam: false };
+    }
+}
+
+function findSingleSlideContainer(img, slideImgSet) {
+    if (!img || !img.parentElement) return null;
+    let current = img.parentElement;
+    let best = null;
+    for (let depth = 0; depth < 4 && current; depth++) {
+        if (current.tagName === 'BODY' || current.tagName === 'HTML') break;
+        let count = 0;
+        const nestedImgs = current.querySelectorAll('img');
+        for (const candidate of nestedImgs) {
+            if (slideImgSet.has(candidate)) {
+                count++;
+                if (count > 1) break;
+            }
+        }
+        if (count === 1) {
+            best = current;
+            current = current.parentElement;
+        } else {
+            break;
+        }
+    }
+    return best;
+}
+
+function findSlideGroupKey(img) {
+    let el = img.parentElement;
+    for (let i = 0; i < 4 && el; i++) {
+        if (el.tagName === 'UL' || el.tagName === 'OL' || /list|wrap|swiper|slides|thumb|ppt/i.test(el.className || '')) {
+            return el;
+        }
+        el = el.parentElement;
+    }
+    return img.parentElement || document.body;
+}
+
+function isPageOrderEnabled() {
+    try {
+        return !!order_config.enabled;
+    } catch (err) {
+        return true;
+    }
+}
+
+function collectSlideEntries() {
+    const docs = getAccessibleDocuments();
+    const orderEnabled = isPageOrderEnabled();
+
+    // 最高优先级：新版课堂报告页 iframe 内的完整课件列表
+    for (const doc of docs) {
+        const reportItems = Array.from(doc.querySelectorAll('.slide-detail-wrap .slide-list > .slide-item'));
+        if (reportItems.length > 0) {
+            const rawEntries = [];
+            for (const item of reportItems) {
+                const img = item.querySelector('.slide-img img');
+                const url = getImageUrlFromElement(img, doc.baseURI);
+                if (!url) continue;
+                const variants = parseImageUrlVariants(url);
+                rawEntries.push({
+                    dedupKey: variants.dedupKey,
+                    primaryUrl: variants.primaryUrl,
+                    fallbackUrl: variants.fallbackUrl,
+                    score: 0,
+                    pageNum: extractReportSlideMeta(item).pageNum
+                });
+            }
+            if (rawEntries.length > 0) {
+                if (!orderEnabled) {
+                    const deduped = [];
+                    const seenKeys = new Set();
+                    for (const entry of rawEntries) {
+                        if (seenKeys.has(entry.dedupKey)) continue;
+                        seenKeys.add(entry.dedupKey);
+                        deduped.push(entry);
+                    }
+                    return {
+                        entries: deduped,
+                        stats: {
+                            rawCount: rawEntries.length,
+                            dedupCount: 0,
+                            reordered: false,
+                            sortedByPage: false
+                        }
+                    };
+                }
+
+                const menuItems = Array.from(doc.querySelectorAll('.print-btn .ppt-list-item'));
+                if (menuItems.length > 1) {
+                    const coverKeys = [];
+                    const seenCoverKeys = new Set();
+                    let hasDuplicateCover = false;
+                    for (const mi of menuItems) {
+                        const cImg = mi.querySelector('.ppt-cover img');
+                        const cUrl = getImageUrlFromElement(cImg, doc.baseURI);
+                        if (cUrl) {
+                            const ck = parseImageUrlVariants(cUrl).dedupKey;
+                            if (seenCoverKeys.has(ck)) hasDuplicateCover = true;
+                            seenCoverKeys.add(ck);
+                            coverKeys.push(ck);
+                        }
+                    }
+                    if (!hasDuplicateCover) {
+                        const matchedCovers = coverKeys.filter((ck) =>
+                            rawEntries.some((entry) => entry.dedupKey === ck)
+                        );
+                        if (matchedCovers.length >= 2) {
+                            const coverToGroup = new Map();
+                            matchedCovers.forEach((ck, gIdx) => coverToGroup.set(ck, gIdx));
+                            const buckets = matchedCovers.map(() => []);
+                            const firstCover = rawEntries.find((e) => coverToGroup.has(e.dedupKey));
+                            let currentGroup = firstCover ? coverToGroup.get(firstCover.dedupKey) : 0;
+                            for (const entry of rawEntries) {
+                                if (coverToGroup.has(entry.dedupKey)) {
+                                    currentGroup = coverToGroup.get(entry.dedupKey);
+                                }
+                                buckets[currentGroup].push(entry);
+                            }
+                            const allowMultiDeckSplit = matchedCovers.length < menuItems.length;
+                            const combined = [];
+                            let dedupCount = 0;
+                            let reordered = false;
+                            let sortedByPage = false;
+                            for (const bucket of buckets) {
+                                if (!bucket.length) continue;
+                                const org = organizeSlides(bucket, {
+                                    sortByPageNumber: true,
+                                    allowMultiDeckSplit
+                                });
+                                combined.push(...org.slides);
+                                dedupCount += org.dedupCount;
+                                if (org.reordered) reordered = true;
+                                if (org.sortedByPage) sortedByPage = true;
+                            }
+                            if (combined.length > 0) {
+                                return {
+                                    entries: combined,
+                                    stats: {
+                                        rawCount: rawEntries.length,
+                                        dedupCount,
+                                        reordered,
+                                        sortedByPage
+                                    }
+                                };
+                            }
+                        }
+                    }
+                }
+
+                const org = organizeSlides(rawEntries, {
+                    sortByPageNumber: true,
+                    allowMultiDeckSplit: menuItems.length !== 1
+                });
+                return {
+                    entries: org.slides,
+                    stats: {
+                        rawCount: org.rawCount,
+                        dedupCount: org.dedupCount,
+                        reordered: org.reordered,
+                        sortedByPage: org.sortedByPage
+                    }
+                };
+            }
+        }
+    }
+
+    const primaryValid = [];
+    const allValid = [];
+
+    for (const doc of docs) {
+        const primaryImgs = Array.from(doc.querySelectorAll(PRIMARY_SLIDE_SELECTORS));
+        for (const img of primaryImgs) {
+            if (img.closest && img.closest(`#${WIDGET_ID}`)) continue;
+            const url = getImageUrlFromElement(img, doc.baseURI);
+            if (!url || isDecorOrTinyImage(img, url, true)) continue;
+            primaryValid.push({ img, url });
+        }
+
+        const fallbackImgs = Array.from(doc.querySelectorAll('img'));
+        for (const img of fallbackImgs) {
+            if (img.closest && img.closest(`#${WIDGET_ID}`)) continue;
+            const url = getImageUrlFromElement(img, doc.baseURI);
+            if (!url || isDecorOrTinyImage(img, url, false)) continue;
+            allValid.push({ img, url });
+        }
+    }
+
+    let orderedSource = primaryValid;
+    if (primaryValid.length >= 2) {
+        const groups = new Map();
+        for (const item of primaryValid) {
+            const gk = findSlideGroupKey(item.img);
+            if (!groups.has(gk)) groups.set(gk, []);
+            groups.get(gk).push(item);
+        }
+        let bestGroup = null;
+        let bestDistinct = 0;
+        for (const list of groups.values()) {
+            const keys = new Set(list.map((x) => parseImageUrlVariants(x.url).dedupKey));
+            if (keys.size > bestDistinct) {
+                bestDistinct = keys.size;
+                bestGroup = list;
+            }
+        }
+        if (bestGroup && bestDistinct >= 2) {
+            orderedSource = bestGroup;
+        }
+    } else if (allValid.length > primaryValid.length) {
+        orderedSource = allValid;
+    }
+
+    if (orderedSource.length === 0) {
+        orderedSource = allValid;
+    }
+
+    const slideImgSet = new Set(orderedSource.map((x) => x.img));
+    const orderedEntries = [];
+    const keyToIndex = new Map();
+    const byDedupKey = new Map();
+    let preDedupDropped = 0;
+
+    function upsertEntry(item, allowAppend) {
+        const rect = item.img.getBoundingClientRect();
+        const area = (item.img.naturalWidth || 0) * (item.img.naturalHeight || 0) || (rect.width * rect.height) || 0;
+        const variants = parseImageUrlVariants(item.url);
+        const score = area + (variants.hasResizeParam ? 0 : 10000000);
+
+        if (allowAppend) {
+            const container = findSingleSlideContainer(item.img, slideImgSet);
+            const pageNum = container ? extractGenericSlidePageNum(container) : null;
+            const entryKey = orderEnabled && pageNum !== null
+                ? `${variants.dedupKey}\0${pageNum}`
+                : variants.dedupKey;
+            if (keyToIndex.has(entryKey)) {
+                preDedupDropped++;
+                const idx = keyToIndex.get(entryKey);
+                const existing = orderedEntries[idx];
+                if (score > existing.score) {
+                    orderedEntries[idx] = {
+                        dedupKey: variants.dedupKey,
+                        primaryUrl: variants.primaryUrl,
+                        fallbackUrl: variants.fallbackUrl,
+                        score,
+                        pageNum: existing.pageNum !== null ? existing.pageNum : pageNum
+                    };
+                }
+            } else {
+                const newIdx = orderedEntries.length;
+                keyToIndex.set(entryKey, newIdx);
+                if (!byDedupKey.has(variants.dedupKey)) byDedupKey.set(variants.dedupKey, []);
+                byDedupKey.get(variants.dedupKey).push(newIdx);
+                orderedEntries.push({
+                    dedupKey: variants.dedupKey,
+                    primaryUrl: variants.primaryUrl,
+                    fallbackUrl: variants.fallbackUrl,
+                    score,
+                    pageNum
+                });
+            }
+        } else if (byDedupKey.has(variants.dedupKey)) {
+            for (const idx of byDedupKey.get(variants.dedupKey)) {
+                const existing = orderedEntries[idx];
+                if (score > existing.score) {
+                    orderedEntries[idx] = {
+                        dedupKey: variants.dedupKey,
+                        primaryUrl: variants.primaryUrl,
+                        fallbackUrl: variants.fallbackUrl,
+                        score,
+                        pageNum: existing.pageNum
+                    };
+                }
+            }
+        }
+    }
+
+    const appendedImgs = new Set();
+    for (const item of orderedSource) {
+        appendedImgs.add(item.img);
+        upsertEntry(item, true);
+    }
+    // 严格只对已选中的同一课件集合升级高清链接，不跨组追加杂图
+    for (const item of primaryValid) {
+        upsertEntry(item, false);
+    }
+    const allowAppendFallback = orderedSource !== allValid && orderedEntries.length < 2;
+    if (allowAppendFallback) {
+        for (const item of allValid) slideImgSet.add(item.img);
+    }
+    for (const item of allValid) {
+        if (allowAppendFallback && appendedImgs.has(item.img)) continue;
+        upsertEntry(item, allowAppendFallback);
+    }
+
+    if (!orderEnabled) {
+        return {
+            entries: orderedEntries,
+            stats: {
+                rawCount: orderedEntries.length + preDedupDropped,
+                dedupCount: 0,
+                reordered: false,
+                sortedByPage: false
+            }
+        };
+    }
+
+    const org = organizeSlides(orderedEntries, {
+        sortByPageNumber: true,
+        allowMultiDeckSplit: true
+    });
+    return {
+        entries: org.slides,
+        stats: {
+            rawCount: org.rawCount + preDedupDropped,
+            dedupCount: org.dedupCount + preDedupDropped,
+            reordered: org.reordered,
+            sortedByPage: org.sortedByPage
+        }
+    };
+}
+
+/** 挂载通用课件页悬浮导出兜底模块（仅顶层窗口）。 */
+function startFallbackExporter() {
+    if (window.top !== window) return;
+    if (window.__YKT_FALLBACK_PDF_LOADED__) return;
+    window.__YKT_FALLBACK_PDF_LOADED__ = true;
+
+    let isExporting = false;
+    let isCollapsed = false;
+    let hasCustomPosition = false;
+    let lastCheckedHref = '';
+    let resetTimer = null;
+
+    function injectStyles() {
+        if (document.getElementById(STYLE_ID)) return;
+        const style = document.createElement('style');
+        style.id = STYLE_ID;
+        style.textContent = `
+            #${WIDGET_ID} {
+                position: fixed;
+                right: 24px;
+                bottom: 24px;
+                z-index: 2147483000;
+                display: none;
+                align-items: center;
+                gap: 4px;
+                padding: 4px;
+                border-radius: 999px;
+                background: rgba(255, 255, 255, 0.96);
+                box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(148, 163, 184, 0.25);
+                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+                user-select: none;
+                backdrop-filter: blur(8px);
+                transition: opacity 0.2s ease, transform 0.2s ease;
+            }
+            #${WIDGET_ID}.ykt-subtle {
+                opacity: 0.85;
+            }
+            #${WIDGET_ID}.ykt-subtle:hover {
+                opacity: 1;
+            }
+            #${ACTION_BTN_ID} {
+                border: none;
+                outline: none;
+                cursor: grab;
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                padding: 8px 14px;
+                border-radius: 999px;
+                background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+                color: #ffffff;
+                font-size: 13px;
+                font-weight: 600;
+                line-height: 1.2;
+                letter-spacing: 0.2px;
+                white-space: nowrap;
+                box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+                transition: filter 0.15s ease, transform 0.15s ease;
+            }
+            #${ACTION_BTN_ID}:hover {
+                filter: brightness(1.06);
+            }
+            #${ACTION_BTN_ID}:active {
+                cursor: grabbing;
+            }
+            #${ACTION_BTN_ID}[disabled] {
+                cursor: wait;
+                opacity: 0.9;
+            }
+            #${TOGGLE_BTN_ID} {
+                border: none;
+                outline: none;
+                cursor: pointer;
+                width: 26px;
+                height: 26px;
+                border-radius: 50%;
+                background: transparent;
+                color: #64748b;
+                font-size: 14px;
+                font-weight: 700;
+                line-height: 26px;
+                text-align: center;
+                padding: 0;
+                transition: background-color 0.15s ease, color 0.15s ease;
+            }
+            #${TOGGLE_BTN_ID}:hover {
+                background: #f1f5f9;
+                color: #0f172a;
+            }
+            #${WIDGET_ID}.ykt-collapsed #${TOGGLE_BTN_ID} {
+                display: none;
+            }
+            #${WIDGET_ID}.ykt-collapsed #${ACTION_BTN_ID} {
+                padding: 8px 11px;
+                font-size: 12px;
+            }
+        `;
+        (document.head || document.documentElement).appendChild(style);
+    }
+
+    function hasOriginalDownloadButton() {
+        if (document.querySelector('[id*="pizyds"], .pizyds_rain_download, .pizyds-rain-download')) {
+            return true;
+        }
+        const candidates = document.querySelectorAll('button, a, [role="button"], .el-button');
+        for (const el of candidates) {
+            if (el.closest && el.closest(`#${WIDGET_ID}`)) continue;
+            const text = (el.textContent || '').trim();
+            if (!text || text.length > 30) continue;
+            if (/下载课件|下载\s*PDF|PDF\s*下载/i.test(text)) {
+                const style = window.getComputedStyle(el);
+                if (style.display !== 'none' && style.visibility !== 'hidden') {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    function hasCoursewareFeatures() {
+        if (!/\.yuketang\.cn$/i.test(location.hostname)) return false;
+        if (/(lms|student|courseware|xcloud|cards|lesson|print|ppt|slide|ware)/i.test(location.href)) {
+            return true;
+        }
+        for (const doc of getAccessibleDocuments()) {
+            if (doc.querySelector('.slide-detail-wrap .slide-list > .slide-item .slide-img img, .ppt-img, .slide-img, .ppt_img_box, .swiper-slide img, [class*="ppt"] img, [class*="slide"] img, [class*="courseware"] img')) {
+                return true;
+            }
+            let largeImgCount = 0;
+            const imgs = doc.querySelectorAll('img');
+            for (const img of imgs) {
+                const rect = img.getBoundingClientRect();
+                if ((img.naturalWidth || 0) >= 320 || rect.width >= 280) {
+                    largeImgCount++;
+                    if (largeImgCount >= 2) return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    function ensureWidget() {
+        if (!document.body) return null;
+        injectStyles();
+        let widget = document.getElementById(WIDGET_ID);
+        if (widget) return widget;
+
+        widget = document.createElement('div');
+        widget.id = WIDGET_ID;
+
+        const actionBtn = document.createElement('button');
+        actionBtn.id = ACTION_BTN_ID;
+        actionBtn.type = 'button';
+        actionBtn.textContent = '📥 导出课件 PDF';
+        actionBtn.title = '抓取当前页面所有课件图片并无损合成为 PDF（支持拖拽移动）';
+
+        const toggleBtn = document.createElement('button');
+        toggleBtn.id = TOGGLE_BTN_ID;
+        toggleBtn.type = 'button';
+        toggleBtn.textContent = '−';
+        toggleBtn.title = '收起悬浮按钮';
+
+        widget.appendChild(actionBtn);
+        widget.appendChild(toggleBtn);
+        document.body.appendChild(widget);
+
+        let dragging = false;
+        let moved = false;
+        let startX = 0;
+        let startY = 0;
+        let origLeft = 0;
+        let origTop = 0;
+
+        actionBtn.addEventListener('mousedown', (e) => {
+            if (e.button !== 0) return;
+            dragging = true;
+            moved = false;
+            startX = e.clientX;
+            startY = e.clientY;
+            const rect = widget.getBoundingClientRect();
+            origLeft = rect.left;
+            origTop = rect.top;
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (!dragging) return;
+            const dx = e.clientX - startX;
+            const dy = e.clientY - startY;
+            if (Math.abs(dx) > 5 || Math.abs(dy) > 5) {
+                moved = true;
+                hasCustomPosition = true;
+                const maxLeft = Math.max(0, window.innerWidth - widget.offsetWidth);
+                const maxTop = Math.max(0, window.innerHeight - widget.offsetHeight);
+                const nextLeft = Math.min(Math.max(0, origLeft + dx), maxLeft);
+                const nextTop = Math.min(Math.max(0, origTop + dy), maxTop);
+                widget.style.left = `${nextLeft}px`;
+                widget.style.top = `${nextTop}px`;
+                widget.style.right = 'auto';
+                widget.style.bottom = 'auto';
+            }
+        });
+
+        window.addEventListener('mouseup', () => {
+            dragging = false;
+        });
+
+        actionBtn.addEventListener('click', (e) => {
+            if (moved) {
+                e.preventDefault();
+                e.stopPropagation();
+                moved = false;
+                return;
+            }
+            if (isCollapsed) {
+                isCollapsed = false;
+                widget.classList.remove('ykt-collapsed');
+                updateButtonIdleText();
+                return;
+            }
+            handleExportClick();
+        });
+
+        toggleBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (isExporting) return;
+            isCollapsed = true;
+            widget.classList.add('ykt-collapsed');
+            actionBtn.textContent = 'PDF';
+            actionBtn.title = '点击展开雨课堂 PDF 导出按钮';
+        });
+
+        return widget;
+    }
+
+    function updateButtonIdleText() {
+        const widget = document.getElementById(WIDGET_ID);
+        const actionBtn = document.getElementById(ACTION_BTN_ID);
+        if (!widget || !actionBtn || isExporting || resetTimer) return;
+        if (isCollapsed) {
+            actionBtn.textContent = 'PDF';
+            return;
+        }
+        const origExists = hasOriginalDownloadButton();
+        widget.classList.toggle('ykt-subtle', origExists);
+        actionBtn.textContent = '📥 导出课件 PDF';
+        actionBtn.title = origExists
+            ? '页面已有原版按钮；点击此处可强制抓取当前页全部课件图片合成 PDF'
+            : '抓取当前页面所有课件图片并无损合成为 PDF（支持拖拽移动）';
+    }
+
+    function syncWidgetVisibility() {
+        const widget = ensureWidget();
+        if (!widget) return;
+        const shouldShow = isExporting || hasCoursewareFeatures();
+        widget.style.display = shouldShow ? 'inline-flex' : 'none';
+        if (shouldShow && !hasCustomPosition) {
+            widget.style.right = '24px';
+            widget.style.bottom = '24px';
+            widget.style.left = 'auto';
+            widget.style.top = 'auto';
+        }
+        if (shouldShow) {
+            updateButtonIdleText();
+        }
+    }
+
+    function setStatus(text, disabled) {
+        const btn = document.getElementById(ACTION_BTN_ID);
+        if (!btn) return;
+        btn.textContent = text;
+        btn.disabled = !!disabled;
+    }
+
+    function isScrollableElement(el, doc) {
+        if (!el || (doc && el === doc.body)) return false;
+        const win = (doc && doc.defaultView) || window;
+        const style = win.getComputedStyle(el);
+        const overflowY = style.overflowY;
+        const canScroll = overflowY === 'auto' || overflowY === 'scroll' || overflowY === 'overlay';
+        return canScroll && el.scrollHeight > el.clientHeight + 50;
+    }
+
+    async function triggerLazyLoadScroll() {
+        const containers = [];
+        const seen = new Set();
+
+        for (const doc of getAccessibleDocuments()) {
+            const slideImgs = doc.querySelectorAll(`${PRIMARY_SLIDE_SELECTORS}, img`);
+            for (const img of slideImgs) {
+                let parent = img.parentElement;
+                let depth = 0;
+                while (parent && depth < 8) {
+                    if (!seen.has(parent) && isScrollableElement(parent, doc) && parent.querySelectorAll('img').length >= 2) {
+                        seen.add(parent);
+                        containers.push(parent);
+                    }
+                    parent = parent.parentElement;
+                    depth++;
+                }
+            }
+
+            const rootScroller = doc.scrollingElement || doc.documentElement;
+            if (rootScroller && !seen.has(rootScroller) && rootScroller.scrollHeight > rootScroller.clientHeight + 120) {
+                seen.add(rootScroller);
+                containers.push(rootScroller);
+            }
+        }
+
+        const savedPositions = containers.map((el) => ({ el, top: el.scrollTop }));
+        try {
+            for (const el of containers) {
+                const maxTop = el.scrollHeight - el.clientHeight;
+                if (maxTop <= 0) continue;
+                const step = Math.max(Math.floor(el.clientHeight * 0.85), 320);
+                let steps = 0;
+                for (let pos = 0; pos < maxTop && steps < 45; pos += step) {
+                    el.scrollTop = pos;
+                    steps++;
+                    await fallback_exporter_sleep(90);
+                }
+                el.scrollTop = maxTop;
+                await fallback_exporter_sleep(140);
+            }
+        } finally {
+            for (const item of savedPositions) {
+                item.el.scrollTop = item.top;
+            }
+        }
+    }
+
+    function gmFetchBlob(url) {
+        return new Promise((resolve, reject) => {
+            if (typeof GM_xmlhttpRequest !== 'function') {
+                reject(new Error('GM_xmlhttpRequest unavailable'));
+                return;
+            }
+            GM_xmlhttpRequest({
+                method: 'GET',
+                url,
+                responseType: 'blob',
+                timeout: 30000,
+                onload: (resp) => {
+                    if (resp.status >= 200 && resp.status < 300 && resp.response && resp.response.size > 0) {
+                        resolve(resp.response);
+                    } else {
+                        reject(new Error(`HTTP ${resp.status || 'ERR'}`));
+                    }
+                },
+                onerror: () => reject(new Error('Network error')),
+                ontimeout: () => reject(new Error('Request timeout'))
+            });
+        });
+    }
+
+    async function fetchBlobDirect(url) {
+        if (url.startsWith('data:') || url.startsWith('blob:')) {
+            const res = await fetch(url, { credentials: 'include' });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            return res.blob();
+        }
+        try {
+            const res = await fetch(url, { credentials: 'same-origin' });
+            if (res.ok) {
+                const blob = await res.blob();
+                if (blob && blob.size > 0) return blob;
+            }
+        } catch (err) {
+            // Fall through to GM_xmlhttpRequest on CORS or network error
+        }
+        if (typeof GM_xmlhttpRequest === 'function') {
+            return gmFetchBlob(url);
+        }
+        const fallbackRes = await fetch(url, { credentials: 'include' });
+        if (!fallbackRes.ok) throw new Error(`HTTP ${fallbackRes.status}`);
+        return fallbackRes.blob();
+    }
+
+    function blobToDataUrl(blob) {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = () => reject(new Error('FileReader error'));
+            reader.readAsDataURL(blob);
+        });
+    }
+
+    function loadImageElement(src) {
+        return new Promise((resolve, reject) => {
+            const img = new Image();
+            img.onload = () => {
+                const w = img.naturalWidth || img.width;
+                const h = img.naturalHeight || img.height;
+                if (w > 0 && h > 0) resolve({ img, w, h });
+                else reject(new Error('Invalid image dimensions'));
+            };
+            img.onerror = () => reject(new Error('Image decode failed'));
+            img.src = src;
+        });
+    }
+
+    async function reencodeToStandardJpeg(dataUrl, width, height) {
+        const { img, w, h } = await loadImageElement(dataUrl);
+        const canvas = document.createElement('canvas');
+        canvas.width = width || w;
+        canvas.height = height || h;
+        try {
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            return {
+                dataUrl: canvas.toDataURL('image/jpeg', 0.95),
+                format: 'JPEG',
+                w: canvas.width,
+                h: canvas.height
+            };
+        } finally {
+            canvas.width = canvas.height = 0;
+        }
+    }
+
+    async function fetchAndDecodeImage(url, blobMimeHint) {
+        const blob = await fetchBlobDirect(url);
+        const dataUrl = await blobToDataUrl(blob);
+        const { img, w, h } = await loadImageElement(dataUrl);
+        const mime = (blob.type || blobMimeHint || '').toLowerCase();
+        const dataMimeMatch = /^data:([^;,]+)/i.exec(dataUrl);
+        const detectedMime = mime || (dataMimeMatch ? dataMimeMatch[1].toLowerCase() : '');
+
+        if (detectedMime === 'image/jpeg' || detectedMime === 'image/jpg') {
+            return { dataUrl, format: 'JPEG', w, h };
+        }
+        if (detectedMime === 'image/png') {
+            return { dataUrl, format: 'PNG', w, h };
+        }
+
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        try {
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            return {
+                dataUrl: canvas.toDataURL('image/jpeg', 0.95),
+                format: 'JPEG',
+                w,
+                h
+            };
+        } finally {
+            canvas.width = canvas.height = 0;
+        }
+    }
+
+    async function downloadEntryWithFallback(entry) {
+        const urls = entry.primaryUrl !== entry.fallbackUrl
+            ? [entry.primaryUrl, entry.fallbackUrl]
+            : [entry.primaryUrl];
+
+        let lastErr = null;
+        for (const candidateUrl of urls) {
+            for (let attempt = 0; attempt < 2; attempt++) {
+                try {
+                    return await fetchAndDecodeImage(candidateUrl);
+                } catch (err) {
+                    lastErr = err;
+                    if (attempt === 0) await fallback_exporter_sleep(200);
+                }
+            }
+        }
+        throw lastErr || new Error('Download failed');
+    }
+
+    function getSanitizedFilename() {
+        const titleSelectors = [
+            '.lesson-title',
+            '.courseware-title',
+            '.ppt-title',
+            '.header-title',
+            '.title-name',
+            '[class*="courseware"] [class*="title"]',
+            'h1',
+            'h2'
+        ];
+        let rawTitle = '';
+        for (const doc of getAccessibleDocuments()) {
+            for (const sel of titleSelectors) {
+                const el = doc.querySelector(sel);
+                const txt = el ? (el.textContent || '').trim() : '';
+                if (txt && txt.length >= 2 && txt.length <= 120) {
+                    rawTitle = txt;
+                    break;
+                }
+            }
+            if (rawTitle) break;
+        }
+        if (!rawTitle) {
+            rawTitle = (document.title || '').replace(/\s*[-_|—]\s*雨课堂.*$/i, '').trim();
+        }
+        const cleaned = (rawTitle || '雨课堂课件')
+            .replace(/[\\/:*?"<>|\r\n]+/g, '_')
+            .replace(/\s+/g, ' ')
+            .trim()
+            .slice(0, 100);
+        return `${cleaned || '雨课堂课件'}.pdf`;
+    }
+
+    async function runConcurrencyPool(items, concurrency, worker) {
+        const results = new Array(items.length);
+        let cursor = 0;
+        const workerCount = Math.min(concurrency, items.length);
+
+        const runners = Array.from({ length: workerCount }, async () => {
+            while (cursor < items.length) {
+                const index = cursor++;
+                results[index] = await worker(items[index], index);
+            }
+        });
+        await Promise.all(runners);
+        return results;
+    }
+
+    function medianNumber(nums) {
+        if (!nums.length) return 0;
+        const sorted = nums.slice().sort((a, b) => a - b);
+        const mid = Math.floor(sorted.length / 2);
+        return sorted.length % 2 === 0 ? (sorted[mid - 1] + sorted[mid]) / 2 : sorted[mid];
+    }
+
+    function pickDominantCluster(candidates) {
+        const buckets = new Map();
+        for (const p of candidates) {
+            const key = Math.round((p.w / p.h) * 10) / 10;
+            if (!buckets.has(key)) buckets.set(key, []);
+            buckets.get(key).push(p);
+        }
+        let bestList = null;
+        let bestTotalArea = 0;
+        for (const list of buckets.values()) {
+            if (list.length < 2) continue;
+            const totalArea = list.reduce((sum, p) => sum + p.w * p.h, 0);
+            if (totalArea > bestTotalArea) {
+                bestTotalArea = totalArea;
+                bestList = list;
+            }
+        }
+        return bestList;
+    }
+
+    function filterToDominantSlides(pages) {
+        if (!pages || pages.length === 0) return pages;
+        if (pages.length < 3) {
+            const basic = pages.filter((p) => {
+                const r = p.w / p.h;
+                return r <= 3.2 && r >= 0.3;
+            });
+            return basic.length ? basic : pages;
+        }
+
+        const landscapeCandidates = pages.filter((p) => {
+            const r = p.w / p.h;
+            return p.w >= 400 && p.h >= 220 && r >= 1.15 && r <= 2.15;
+        });
+        let cluster = pickDominantCluster(landscapeCandidates);
+
+        if (!cluster) {
+            const generalCandidates = pages.filter((p) => {
+                const r = p.w / p.h;
+                return p.w >= 350 && p.h >= 350 && r >= 0.55 && r <= 2.15;
+            });
+            cluster = pickDominantCluster(generalCandidates);
+        }
+
+        if (!cluster) {
+            return pages;
+        }
+
+        const medianRatio = medianNumber(cluster.map((p) => p.w / p.h));
+        const medianArea = medianNumber(cluster.map((p) => p.w * p.h));
+        if (!medianRatio || !medianArea) return pages;
+
+        const filtered = pages.filter((p) => {
+            const ratio = p.w / p.h;
+            const area = p.w * p.h;
+            return Math.abs(ratio - medianRatio) / medianRatio <= 0.14 && area >= medianArea * 0.40;
+        });
+
+        if (!filtered.length) return pages;
+        const removed = pages.length - filtered.length;
+        if (removed > 0) {
+            console.log(`雨课堂课件PDF下载工具(通用模块)：已自动过滤 ${removed} 张非课件杂图，保留 ${filtered.length} 页完整课件`);
+        }
+        return filtered;
+    }
+
+    async function captureHtmlCoursewarePages() {
+        if (typeof html2canvas !== 'function') return [];
+        const seen = new Set();
+        const elements = [];
+        for (const doc of getAccessibleDocuments()) {
+            const nodes = doc.querySelectorAll('.pptSwiper .swiper-slide .courseware, .courseware.heightPriority, .swiper-slide .courseware');
+            for (const el of nodes) {
+                if (!seen.has(el)) {
+                    seen.add(el);
+                    elements.push(el);
+                }
+            }
+        }
+        if (!elements.length) return [];
+
+        const pages = [];
+        for (let i = 0; i < elements.length; i++) {
+            setStatus(`⏳ 渲染HTML课件 (${i + 1}/${elements.length})...`, true);
+            try {
+                const canvas = await html2canvas(elements[i], { useCORS: true, logging: false });
+                if (canvas && canvas.width > 0 && canvas.height > 0) {
+                    pages.push({
+                        dataUrl: canvas.toDataURL('image/jpeg', 0.95),
+                        format: 'JPEG',
+                        w: canvas.width,
+                        h: canvas.height
+                    });
+                    canvas.width = canvas.height = 0;
+                }
+            } catch (err) {
+                console.warn(`雨课堂课件PDF下载工具(通用模块)：HTML 课件第 ${i + 1} 页渲染失败`, err);
+            }
+        }
+        return pages;
+    }
+
+    async function handleExportClick() {
+        if (isExporting) return;
+        const JsPDFCtor = getJsPDFCtor();
+        if (!JsPDFCtor) {
+            alert('雨课堂课件PDF下载工具：jsPDF 依赖尚未加载完成，请刷新页面后重试。');
+            return;
+        }
+
+        if (resetTimer) {
+            clearTimeout(resetTimer);
+            resetTimer = null;
+        }
+
+        isExporting = true;
+        try {
+            setStatus('⏳ 扫描课件页...', true);
+            await triggerLazyLoadScroll();
+
+            const collected = collectSlideEntries();
+            const entries = collected.entries || [];
+            const orderStats = collected.stats || { rawCount: entries.length, dedupCount: 0, reordered: false, sortedByPage: false };
+            if (orderStats.sortedByPage && (orderStats.reordered || orderStats.dedupCount > 0)) {
+                console.log(
+                    `雨课堂课件PDF下载工具(通用模块)：已按课件原页码重排（原始 ${orderStats.rawCount} 页 → 导出 ${entries.length} 页` +
+                    `${orderStats.dedupCount > 0 ? `，去重 ${orderStats.dedupCount} 页` : ''}）`
+                );
+            }
+            let validPages = [];
+            let total = entries.length;
+
+            if (entries.length > 0) {
+                let finished = 0;
+                setStatus(`⏳ 正在抓取 (0/${total})...`, true);
+
+                const downloaded = await runConcurrencyPool(entries, 4, async (entry) => {
+                    try {
+                        return await downloadEntryWithFallback(entry);
+                    } catch (err) {
+                        console.warn('雨课堂课件PDF下载工具(通用模块)：单页下载失败', entry.fallbackUrl, err);
+                        return null;
+                    } finally {
+                        finished++;
+                        setStatus(`⏳ 正在抓取 (${finished}/${total})...`, true);
+                    }
+                });
+
+                const rawValid = downloaded.filter(Boolean);
+                if (!rawValid.length) {
+                    alert('课件图片下载全部失败，可能是登录状态失效或图片链接受保护，请刷新页面后重试。');
+                    isExporting = false;
+                    updateButtonIdleText();
+                    document.getElementById(ACTION_BTN_ID).disabled = false;
+                    return;
+                }
+                validPages = filterToDominantSlides(rawValid);
+                total = validPages.length;
+            } else {
+                validPages = await captureHtmlCoursewarePages();
+                total = validPages.length;
+                if (!validPages.length) {
+                    alert('未检测到可导出的课件图片。请先打开或展开课件幻灯片页面后再点击导出。');
+                    isExporting = false;
+                    updateButtonIdleText();
+                    document.getElementById(ACTION_BTN_ID).disabled = false;
+                    return;
+                }
+            }
+
+            setStatus('📄 正在合成 PDF...', true);
+            await fallback_exporter_sleep(20);
+
+            const first = validPages[0];
+            const pdf = new JsPDFCtor({
+                orientation: first.w >= first.h ? 'l' : 'p',
+                unit: 'pt',
+                format: [first.w, first.h]
+            });
+
+            for (let i = 0; i < validPages.length; i++) {
+                const page = validPages[i];
+                if (i > 0) {
+                    pdf.addPage([page.w, page.h], page.w >= page.h ? 'l' : 'p');
+                }
+                try {
+                    pdf.addImage(page.dataUrl, page.format, 0, 0, page.w, page.h);
+                } catch (addErr) {
+                    console.warn(`雨课堂课件PDF下载工具(通用模块)：第 ${i + 1} 页原图直嵌失败，改用 Canvas 转码重试`, addErr);
+                    const safePage = await reencodeToStandardJpeg(page.dataUrl, page.w, page.h);
+                    pdf.addImage(safePage.dataUrl, safePage.format, 0, 0, safePage.w, safePage.h);
+                }
+            }
+
+            const filename = getSanitizedFilename();
+            pdf.save(filename);
+
+            const skippedCount = total - validPages.length;
+            let orderNote = '';
+            if (orderStats.sortedByPage) {
+                if (orderStats.reordered && orderStats.dedupCount > 0) {
+                    orderNote = '·重排去重';
+                } else if (orderStats.reordered) {
+                    orderNote = '·已重排';
+                } else if (orderStats.dedupCount > 0) {
+                    orderNote = `·去重${orderStats.dedupCount}页`;
+                }
+            }
+            const doneText = skippedCount > 0
+                ? `✅ 已导出 (${validPages.length}/${total}页${orderNote})`
+                : `✅ 已导出 (${validPages.length}页${orderNote})`;
+            setStatus(doneText, false);
+
+            resetTimer = setTimeout(() => {
+                resetTimer = null;
+                isExporting = false;
+                updateButtonIdleText();
+                const btn = document.getElementById(ACTION_BTN_ID);
+                if (btn) btn.disabled = false;
+            }, 3500);
+            isExporting = false;
+        } catch (err) {
+            console.error('雨课堂课件PDF下载工具(通用模块)：导出异常', err);
+            alert(`导出 PDF 失败：${err && err.message ? err.message : err}`);
+            isExporting = false;
+            updateButtonIdleText();
+            const btn = document.getElementById(ACTION_BTN_ID);
+            if (btn) btn.disabled = false;
+        }
+    }
+
+    function tick() {
+        if (location.href !== lastCheckedHref) {
+            lastCheckedHref = location.href;
+        }
+        syncWidgetVisibility();
+    }
+
+    if (/\.yuketang\.cn$/i.test(location.hostname)) {
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', tick, { once: true });
+        } else {
+            tick();
+        }
+        setInterval(tick, 1500);
+    }
+}
+
 ;// ./src/index.js
+
 
 
 
@@ -9313,8 +11050,7 @@ var realTimeSearchError = {
         if (realTimeSearchError.num > realTimeSearchError.maxNum){
             clearInterval(realTimeSearchError.interval);
             realTimeSearchError.num = 0;
-            console.log("雨课堂课件PDF下载工具：按钮注入超时，请重新刷新网页，或提交反馈");
-            alert("雨课堂课件PDF下载工具：按钮注入超时，请重新刷新网页，或提交反馈");
+            console.warn("雨课堂课件PDF下载工具：按钮注入超时，请重新刷新网页，或提交反馈");
         }
     },
     num: 0,
@@ -9325,6 +11061,7 @@ var realTimeSearchError = {
 if (!checkFlagMeta()){
     addFlagMeta();
     startReportDownload();
+    startFallbackExporter();
     console.log("雨课堂课件PDF下载工具：已载入");
     //实时查找PPT窗口
     realTimeSearchError.interval = setInterval(()=>{
@@ -9336,7 +11073,7 @@ if (!checkFlagMeta()){
 function addFlagMeta(){
     var flagMeta = document.createElement('meta');
     flagMeta.name = 'pizyds_rain';
-    flagMeta.content = 'https://www.pizyds.com/rain-classroom-pdf-direct-download';
+    flagMeta.content = 'https://github.com/chaohanxuanplus-a11y/yuketang_pdf';
     document.head.appendChild(flagMeta);
 }
 

@@ -2,7 +2,7 @@ import ejs_conf_panel from "../ejs/ejs_pizyds_rain_conf_panel.ejs";
 import ejs_conf_title from "../ejs/ejs_pizyds_rain_conf_title.ejs";
 import ejs from "ejs/ejs.js"
 import 'bootstrap/js/dist/popover';
-import { build_info, ans_config, time_object } from "./common";
+import { build_info, ans_config, order_config, time_object } from "./common";
 import { adjustSVGSize, judgeVersionUpdate, textVersionUpdate, clearVersionUpdate, getHeaderMessage, refreshHeaderMessage } from "./public";
 import '../styles/css_pizyds_rain.scss';
 import default_svg from 'bootstrap-icons/icons/arrow-return-left.svg'
@@ -22,6 +22,7 @@ export default function(buttonEle, container = $(".pizyds_rain")[0]){
         BUILD_VERSION: build_info.version,
         BUILD_TIME: formatDate(new Date(build_info.timestamp)),
         ANS_ENABLED: ans_config.enabled,
+        ORDER_ENABLED: order_config.enabled,
         FONT_SIZE: ans_config.fontSize,
         HEADER_MESSAGE: getHeaderMessage(),
         DEFAULT_SVG: adjustSVGSize(default_svg, 12),
@@ -81,6 +82,10 @@ export default function(buttonEle, container = $(".pizyds_rain")[0]){
               .find('input')
               .removeAttr('disabled');
         }
+    })
+
+    $(container).on('change.pizydsRain', "#pizyds_rain_order_switch", function(){
+        order_config.enabled = this.checked;
     })
 
     $(container).on('click.pizydsRain', "#pizyds_rain_answer_font_size_default", function(){

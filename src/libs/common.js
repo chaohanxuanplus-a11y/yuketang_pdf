@@ -28,6 +28,15 @@ export var ans_config = {
 };
 autoGMValue(ans_config, "ans_config");
 
+//按网页端标注的原课件页码重排并自动去重
+export var order_config = {
+    _enabled: true,
+    text: {
+        enabled: "按课件原页码重排去重"
+    }
+};
+autoGMValue(order_config, "order_config");
+
 //网址分类规则
 export var url_match = [{
     reg: /https:\/\/.*\.yuketang\.cn\/v2\/web\/student\/.*/,
@@ -75,6 +84,7 @@ export var time_object = {
 }
 
 var update_info_list = {
+    '1.5.0': `支持按课件原页码重排并自动去重；全量切换为通过校验的 cdnjs 镜像源；修复报告页跳页与无打印菜单容错；新增通用课件悬浮导出模块`,
     '1.4.0': `移除 DRM 设置、RSA/AES 加密、PDF 元数据注入及相关依赖，改为显示版权提醒；同步更新项目维护信息与 GitHub 地址`,
     '1.3.5': `旧版课堂页面支持自动等待习题并附加答案，采集失败时提示重试，下载后恢复页面状态`,
     '1.3.4': `支持新版课堂报告页，按实际课件提供单份下载和全部分别下载，自动附加习题答案，保留旧版兼容`,

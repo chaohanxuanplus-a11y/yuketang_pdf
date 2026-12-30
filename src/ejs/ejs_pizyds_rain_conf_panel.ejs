@@ -1,7 +1,7 @@
 <div id="pizyds_rain_header_field">
     <p>
         版本：<%= BUILD_VERSION %>&nbsp;&nbsp;|&nbsp;&nbsp;编译时间：<%= BUILD_TIME %><br/>
-        脚本开源维护中，欢迎&nbsp;<a href="https://www.pizyds.com/rain-classroom-pdf-direct-download/" target="_blank" class="no-text-decoration">反馈问题</a><br/>
+        增强版维护中，欢迎&nbsp;<a href="https://github.com/chaohanxuanplus-a11y/yuketang_pdf/issues" target="_blank" class="no-text-decoration">反馈问题</a><br/>
     </p>
     <p id="pizyds_rain_header_message" class="text-emphasis">
         <%- HEADER_MESSAGE %>
@@ -13,11 +13,14 @@
 <hr/>
 
 <div id="pizyds_rain_switch_field">
-    <div class="form-check form-switch form-check-inline">
+    <div class="form-check form-switch">
         <input class="form-check-input" type="checkbox" id="pizyds_rain_answer_switch" <%= ANS_ENABLED ? "checked" : "" %>>
         <label class="form-check-label" for="pizyds_rain_answer_switch" title="仅支持“课堂”类型的课件">选择题答案</label>
     </div>
-
+    <div class="form-check form-switch" style="margin-top: 6px;">
+        <input class="form-check-input" type="checkbox" id="pizyds_rain_order_switch" <%= ORDER_ENABLED ? "checked" : "" %>>
+        <label class="form-check-label" for="pizyds_rain_order_switch" title="按网页标注的课件页码（如 P1、P2）恢复原课件顺序，并自动去除重复播放页">按课件原页码重排去重</label>
+    </div>
 </div>
 
 <hr/>
@@ -36,15 +39,15 @@
 <div id="pizyds_rain_footer_field">
     <span class="footer-span">
         - &nbsp; 
-        <a href="https://www.pizyds.com/rain-classroom-pdf-direct-download/" target="_blank" title="主页">
+        <a href="https://www.pizyds.com/rain-classroom-pdf-direct-download/" target="_blank" title="原版主页">
             <%- HOUSE_SVG %>
         </a>
         &nbsp; | &nbsp; 
-        <a href="https://github.com/Nanboom233/yuketang_pdf" target="_blank" title="Github">
+        <a href="https://github.com/chaohanxuanplus-a11y/yuketang_pdf" target="_blank" title="GitHub">
             <%- GITHUB_SVG %>
         </a>
         &nbsp; | &nbsp; 
-        <a href="https://greasyfork.org/scripts/595311" target="_blank" title="Greasy Fork">
+        <a href="https://github.com/chaohanxuanplus-a11y/yuketang_pdf/releases" target="_blank" title="Releases">
             <%- CODE_SVG %>
         </a>
         &nbsp; -

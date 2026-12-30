@@ -9,13 +9,12 @@ var package_json = fs.readFileSync(path.resolve(__dirname, '../../package.json')
 var name = JSON.parse(package_json).name;
 var version = JSON.parse(package_json).version;
 
-const require_sources = ["jsdelivr", "jsdelivr_fastly", "bcecdn_pizyds", "baomitu"]
-const require_source = require_sources[3]
+const require_sources = ["jsdelivr", "jsdelivr_fastly", "bcecdn_pizyds", "baomitu", "cdnjs"];
+const require_source = "cdnjs";
 
-function getAtRequires(source="jsdelivr", mode="dev") {
+function getAtRequires(source = "cdnjs", mode = "dev") {
     let requires = JSON.parse(fs.readFileSync(path.resolve(__dirname, './requires_hash.json'), 'utf-8'));
     return requires.map(r => {
-        // 75CDN 尚未提供 jsPDF 4.2.1；不要全局换源影响旧 html2canvas。
         let selected = r.name === 'jspdf' ? 'cdnjs' : source;
         if (!r[mode][selected] || !r[mode].hash) throw new Error(`Missing verified CDN: ${r.name}.${mode}.${selected}`);
         return { url: r[mode][selected], hash: r[mode].hash };
@@ -25,8 +24,8 @@ function getAtRequires(source="jsdelivr", mode="dev") {
 function createNewChromeDevelopApi(template){
     var apiPath = path.resolve(__dirname, '../../dev/[chrome-develop-api] rain-classroom-pdf-direct-download.user.temp.js');
     var tempScriptPath = path.resolve(__dirname, '../../dist/rain-classroom-pdf-direct-download.user.temp.js');
-    let at_requires = getAtRequires(require_source, "dev")
-    at_requires.push({"url": `file:///${encodeURI(tempScriptPath.replaceAll('\\', '/'))}`})
+    let at_requires = getAtRequires(require_source, "dev");
+    at_requires.push({"url": `file:///${encodeURI(tempScriptPath.replaceAll('\\', '/'))}`});
     var chromeDevelopApi = template({ version, prefix: "[chrome-develop-api] ", at_requires });
     fs.writeFileSync(apiPath, chromeDevelopApi);
 }
@@ -39,7 +38,7 @@ var BannerPlugin = new webpack.BannerPlugin({
         var str = fs.readFileSync(path.resolve(__dirname, './template.ejs'), 'utf-8');
         var template = ejs.compile(str);
         createNewChromeDevelopApi(template);
-        let at_requires = getAtRequires(require_source, "prod")
+        let at_requires = getAtRequires(require_source, "prod");
         var banner = template({ version, prefix: "", at_requires });
         return banner;
     },
