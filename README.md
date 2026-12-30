@@ -2,7 +2,7 @@
 
 **在雨课堂页面自动生成PDF版本课件提供下载**
 
-基于开源项目 [Nanboom233/yuketang_pdf](https://github.com/Nanboom233/yuketang_pdf)（继承自原版 [PillarsZhang/Rain-Classroom-PDF-Direct-Download](https://github.com/PillarsZhang/Rain-Classroom-PDF-Direct-Download)）以 MIT 协议继续维护与功能增强。
+本项目基于 **章鱼DS（PillarsZhang）** 原创开发的 [Rain-Classroom-PDF-Direct-Download](https://github.com/PillarsZhang/Rain-Classroom-PDF-Direct-Download)（[Greasy Fork #424050](https://greasyfork.org/scripts/424050)）以及 **Nanboom233** 维护的上游仓库 [Nanboom233/yuketang_pdf](https://github.com/Nanboom233/yuketang_pdf)（[Greasy Fork #595311](https://greasyfork.org/scripts/595311)），严格依据 **MIT License** Fork 并继续增强维护。
 
 ## 注意 / Attention
 
@@ -52,4 +52,12 @@ npm run build
 
 构建产物位于 `dist/rain-classroom-pdf-direct-download.user.js`。
 
-另外请大家注意版权问题，下载的 PDF 自行使用不要随意发布~
+## 开源协议与版权声明 / License & Attribution
+
+- **原创与上游溯源**：
+  - 原创作者：**章鱼DS（PillarsZhang）** — [PillarsZhang/Rain-Classroom-PDF-Direct-Download](https://github.com/PillarsZhang/Rain-Classroom-PDF-Direct-Download)（[Greasy Fork #424050](https://greasyfork.org/scripts/424050)）
+  - 上游维护：**Nanboom233** — [Nanboom233/yuketang_pdf](https://github.com/Nanboom233/yuketang_pdf)（[Greasy Fork #595311](https://greasyfork.org/scripts/595311)）
+  - 当前增强 Fork：**chaohanxuanplus-a11y** — [chaohanxuanplus-a11y/yuketang_pdf](https://github.com/chaohanxuanplus-a11y/yuketang_pdf)
+- **开源协议**：本项目严格遵循 [MIT License](./LICENSE)，完整保留原作者及上游维护者的版权声明（`Copyright (c) 2021-2026 章鱼DS, Nanboom233`）与全部许可条款；本 Fork 仅对 `1.5.0` 及后续新增与修改部分主张贡献。
+- **第三方开源组件致谢**：[jsPDF](https://github.com/parallax/jsPDF)、[html2canvas](https://github.com/niklasvh/html2canvas)、[jQuery](https://jquery.com/)、[Bootstrap](https://getbootstrap.com/)。
+- **课件版权声明**：本工具仅用于将本人已获授权浏览的雨课堂课程资料整理为本地 PDF 供个人学习复习；下载所得课件版权归授课教师及学校所有，**严禁二次传播、公开发布或用于任何商业用途**。

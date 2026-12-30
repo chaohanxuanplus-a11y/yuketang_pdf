@@ -18,6 +18,36 @@
 // @connect      *
 // ==/UserScript==
 
+/*
+ * 原创与上游溯源 / Upstream Attribution:
+ *   Original Author : 章鱼DS (PillarsZhang) — https://github.com/PillarsZhang/Rain-Classroom-PDF-Direct-Download
+ *   Upstream Fork   : Nanboom233            — https://github.com/Nanboom233/yuketang_pdf
+ *   Current Fork    : chaohanxuanplus-a11y  — https://github.com/chaohanxuanplus-a11y/yuketang_pdf
+ *
+ * MIT License
+ *
+ * Copyright (c) 2021-2026 章鱼DS, Nanboom233
+ * Copyright (c) 2026 chaohanxuanplus-a11y (Fork modifications)
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+
 /* eslint-disable */
 /* spell-checker: disable */
 
@@ -7681,7 +7711,7 @@ autoGMValue(env_config, "env_config");
 var build_info = {
     name: "rain-classroom-pdf-direct-download",
     version: "1.5.0",
-    timestamp: 1798596089110,
+    timestamp: 1798596677404,
 }
 
 //对自动添加客观题答案到PPT页面的配置
@@ -8140,7 +8170,7 @@ function getHeaderMessage(){
     return temp
 }
 ;// ./src/ejs/ejs_pizyds_rain_conf_panel.ejs
-const ejs_pizyds_rain_conf_panel_namespaceObject = "<div id=\"pizyds_rain_header_field\">\n    <p>\n        版本：<%= BUILD_VERSION %>&nbsp;&nbsp;|&nbsp;&nbsp;编译时间：<%= BUILD_TIME %><br/>\n        增强版维护中，欢迎&nbsp;<a href=\"https://github.com/chaohanxuanplus-a11y/yuketang_pdf/issues\" target=\"_blank\" class=\"no-text-decoration\">反馈问题</a><br/>\n    </p>\n    <p id=\"pizyds_rain_header_message\" class=\"text-emphasis\">\n        <%- HEADER_MESSAGE %>\n    </p>\n</div>\n\n<div class=\"copyright-notice\">注意版权问题，下载的 PDF 自行使用不要随意发布</div>\n\n<hr/>\n\n<div id=\"pizyds_rain_switch_field\">\n    <div class=\"form-check form-switch\">\n        <input class=\"form-check-input\" type=\"checkbox\" id=\"pizyds_rain_answer_switch\" <%= ANS_ENABLED ? \"checked\" : \"\" %>>\n        <label class=\"form-check-label\" for=\"pizyds_rain_answer_switch\" title=\"仅支持“课堂”类型的课件\">选择题答案</label>\n    </div>\n    <div class=\"form-check form-switch\" style=\"margin-top: 6px;\">\n        <input class=\"form-check-input\" type=\"checkbox\" id=\"pizyds_rain_order_switch\" <%= ORDER_ENABLED ? \"checked\" : \"\" %>>\n        <label class=\"form-check-label\" for=\"pizyds_rain_order_switch\" title=\"按网页标注的课件页码（如 P1、P2）恢复原课件顺序，并自动去除重复播放页\">按课件原页码重排去重</label>\n    </div>\n</div>\n\n<hr/>\n\n<div id=\"pizyds_rain_answer_font_size_field\" class=\"<%= ANS_ENABLED ? \"\" : \"disabledField\" %>\">\n    <label for=\"pizyds_rain_answer_font_size_range\" class=\"form-label\">\n        答案字号&nbsp;\n        <span id=\"pizyds_rain_answer_font_size_show\"><%= FONT_SIZE %></span>\n    </label>\n    <span id=\"pizyds_rain_answer_font_size_default\" title=\"复位\">\n        <%- DEFAULT_SVG %>\n    </span>\n    <input id=\"pizyds_rain_answer_font_size_range\" type=\"range\" class=\"form-range\" min=\"0\" max=\"80\" step=\"1\" value=\"<%= FONT_SIZE %>\" <%= ANS_ENABLED ? \"\" : \"disabled\" %>>\n</div>\n\n<div id=\"pizyds_rain_footer_field\">\n    <span class=\"footer-span\">\n        - &nbsp; \n        <a href=\"https://www.pizyds.com/rain-classroom-pdf-direct-download/\" target=\"_blank\" title=\"原版主页\">\n            <%- HOUSE_SVG %>\n        </a>\n        &nbsp; | &nbsp; \n        <a href=\"https://github.com/chaohanxuanplus-a11y/yuketang_pdf\" target=\"_blank\" title=\"GitHub\">\n            <%- GITHUB_SVG %>\n        </a>\n        &nbsp; | &nbsp; \n        <a href=\"https://github.com/chaohanxuanplus-a11y/yuketang_pdf/releases\" target=\"_blank\" title=\"Releases\">\n            <%- CODE_SVG %>\n        </a>\n        &nbsp; -\n    </span>\n</div>\n";
+const ejs_pizyds_rain_conf_panel_namespaceObject = "<div id=\"pizyds_rain_header_field\">\n    <p>\n        版本：<%= BUILD_VERSION %>&nbsp;&nbsp;|&nbsp;&nbsp;编译时间：<%= BUILD_TIME %><br/>\n        基于 <a href=\"https://github.com/PillarsZhang/Rain-Classroom-PDF-Direct-Download\" target=\"_blank\" class=\"no-text-decoration\">PillarsZhang</a> / <a href=\"https://github.com/Nanboom233/yuketang_pdf\" target=\"_blank\" class=\"no-text-decoration\">Nanboom233</a>（MIT）增强维护，欢迎&nbsp;<a href=\"https://github.com/chaohanxuanplus-a11y/yuketang_pdf/issues\" target=\"_blank\" class=\"no-text-decoration\">反馈问题</a><br/>\n    </p>\n    <p id=\"pizyds_rain_header_message\" class=\"text-emphasis\">\n        <%- HEADER_MESSAGE %>\n    </p>\n</div>\n\n<div class=\"copyright-notice\">注意版权问题，下载的 PDF 自行使用不要随意发布</div>\n\n<hr/>\n\n<div id=\"pizyds_rain_switch_field\">\n    <div class=\"form-check form-switch\">\n        <input class=\"form-check-input\" type=\"checkbox\" id=\"pizyds_rain_answer_switch\" <%= ANS_ENABLED ? \"checked\" : \"\" %>>\n        <label class=\"form-check-label\" for=\"pizyds_rain_answer_switch\" title=\"仅支持“课堂”类型的课件\">选择题答案</label>\n    </div>\n    <div class=\"form-check form-switch\" style=\"margin-top: 6px;\">\n        <input class=\"form-check-input\" type=\"checkbox\" id=\"pizyds_rain_order_switch\" <%= ORDER_ENABLED ? \"checked\" : \"\" %>>\n        <label class=\"form-check-label\" for=\"pizyds_rain_order_switch\" title=\"按网页标注的课件页码（如 P1、P2）恢复原课件顺序，并自动去除重复播放页\">按课件原页码重排去重</label>\n    </div>\n</div>\n\n<hr/>\n\n<div id=\"pizyds_rain_answer_font_size_field\" class=\"<%= ANS_ENABLED ? \"\" : \"disabledField\" %>\">\n    <label for=\"pizyds_rain_answer_font_size_range\" class=\"form-label\">\n        答案字号&nbsp;\n        <span id=\"pizyds_rain_answer_font_size_show\"><%= FONT_SIZE %></span>\n    </label>\n    <span id=\"pizyds_rain_answer_font_size_default\" title=\"复位\">\n        <%- DEFAULT_SVG %>\n    </span>\n    <input id=\"pizyds_rain_answer_font_size_range\" type=\"range\" class=\"form-range\" min=\"0\" max=\"80\" step=\"1\" value=\"<%= FONT_SIZE %>\" <%= ANS_ENABLED ? \"\" : \"disabled\" %>>\n</div>\n\n<div id=\"pizyds_rain_footer_field\">\n    <span class=\"footer-span\">\n        - &nbsp; \n        <a href=\"https://www.pizyds.com/rain-classroom-pdf-direct-download/\" target=\"_blank\" title=\"原版主页\">\n            <%- HOUSE_SVG %>\n        </a>\n        &nbsp; | &nbsp; \n        <a href=\"https://github.com/chaohanxuanplus-a11y/yuketang_pdf\" target=\"_blank\" title=\"GitHub\">\n            <%- GITHUB_SVG %>\n        </a>\n        &nbsp; | &nbsp; \n        <a href=\"https://github.com/chaohanxuanplus-a11y/yuketang_pdf/releases\" target=\"_blank\" title=\"Releases\">\n            <%- CODE_SVG %>\n        </a>\n        &nbsp; -\n    </span>\n</div>\n";
 ;// ./src/ejs/ejs_pizyds_rain_conf_title.ejs
 const ejs_pizyds_rain_conf_title_namespaceObject = "雨课堂课件PDF下载工具 (增强版)\n";
 // EXTERNAL MODULE: ../pr-submission/yuketang_pdf-main/node_modules/ejs/ejs.js
